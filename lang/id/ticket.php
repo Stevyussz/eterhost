@@ -1,0 +1,42 @@
+<?php
+
+return [
+    'ticket_details' => 'Rincian Tiket',
+    'tickets' => 'Tiket',
+    'subject' => 'Subjek',
+    'status' => 'Status',
+    'priority' => 'Prioritas',
+    'department' => 'Departemen',
+    'created_at' => 'Dibuat Pada',
+    'reply' => 'Balas',
+    'attachments' => 'Lampiran',
+    'upload_attachments' => 'Unggah lampiran',
+    'or_drag_and_drop' => 'atau seret dan lepas',
+    'files_max' => 'Berkas hingga 10MB',
+    'selected_files' => 'Berkas dipilh',
+    'uploading_files' => 'Mengunggah file',
+    'close_ticket' => 'Tutup tiket',
+    'close_ticket_confirmation' => 'Apakah Anda yakin ingin menutup tiket ini? Tindakan ini tidak dapat dibatalkan.',
+    'close_ticket_success' => 'Tiket berhasil ditutup.',
+    'close_ticket_already_closed' => 'Tiket ini sudah ditutup.',
+
+    'create_ticket' => 'Buat Tiket',
+    'select_department' => 'Pilih Departemen',
+    'select_priority' => 'Pilih Prioritas',
+    'low' => 'Rendah',
+    'medium' => 'Sedang',
+    'high' => 'Tinggi',
+
+    'last_activity' => 'Aktivitas terakhir',
+
+    'service' => 'Layanan',
+    'select_service' => 'Pilih Layanan',
+    'create' => 'Buat',
+    'no_tickets' => 'No tickets found',
+    'initial_message' => 'Initial message',
+    'ticket_header' => 'Ticket #:id - :subject',
+    'message_sent' => 'Message sent successfully',
+    'closing_disabled' => 'Closing tickets is disabled.',
+    'rate_limit_create' => 'Too many ticket creation attempts. Please try again in :seconds seconds.',
+    'rate_limit_message' => 'Too many message attempts. Please try again in :seconds seconds.',
+];

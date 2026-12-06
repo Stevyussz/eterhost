@@ -1,0 +1,42 @@
+<?php
+
+return [
+    'ticket_details' => 'Ticketdetails',
+    'tickets' => 'Tickets',
+    'subject' => 'Betreff',
+    'status' => 'Status',
+    'priority' => 'Priorität',
+    'department' => 'Abteilung',
+    'created_at' => 'Erstellt am',
+    'reply' => 'Antworten',
+    'attachments' => 'Anhänge',
+    'upload_attachments' => 'Anhänge hochladen',
+    'or_drag_and_drop' => 'oder per Drag & Drop hier ablegen',
+    'files_max' => 'Dateien bis zu 10 MB',
+    'selected_files' => 'Ausgewählte Dateien',
+    'uploading_files' => 'Dateien werden hochgeladen',
+    'close_ticket' => 'Ticket schließen',
+    'close_ticket_confirmation' => 'Möchten Sie dieses Ticket wirklich schließen? Diese Aktion kann nicht rückgängig gemacht werden.',
+    'close_ticket_success' => 'Ticket erfolgreich geschlossen.',
+    'close_ticket_already_closed' => 'Dieses Ticket ist bereits geschlossen.',
+
+    'create_ticket' => 'Ticket erstellen',
+    'select_department' => 'Kategorie wählen',
+    'select_priority' => 'Priorität wählen',
+    'low' => 'Niedrig',
+    'medium' => 'Mittel',
+    'high' => 'Hoch',
+
+    'last_activity' => 'Letzte Aktivität',
+
+    'service' => 'Dienst',
+    'select_service' => 'Dienst wählen',
+    'create' => 'Erstellen',
+    'no_tickets' => 'Keine Tickets gefunden',
+    'initial_message' => 'Ursprüngliche Nachricht',
+    'ticket_header' => 'Ticket-Nr. :id - :subject',
+    'message_sent' => 'Nachricht erfolgreich gesendet',
+    'closing_disabled' => 'Das Schließen von Tickets ist deaktiviert.',
+    'rate_limit_create' => 'Zu viele Versuche, ein Ticket zu erstellen. Bitte versuchen Sie es in :seconds Sekunden erneut.',
+    'rate_limit_message' => 'Zu viele Versuche, eine Nachricht zu senden. Bitte versuchen Sie es in :seconds Sekunden erneut.',
+];

@@ -1,0 +1,293 @@
+<?php
+
+namespace App\Livewire\Services;
+
+use App\Exceptions\DisplayException;
+use App\Livewire\Component;
+use App\Models\Invoice;
+use App\Models\Product;
+use App\Models\Service;
+use App\Models\ServiceConfig;
+use App\Models\ServiceUpgrade;
+use App\Models\User;
+use App\Services\ServiceUpgrade\ServiceUpgradeService;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Livewire\Attributes\Computed;
+
+class Upgrade extends Component
+{
+    public Service $service;
+
+    public int $upgrade;
+
+    public Product $upgradeProduct;
+
+    public int $step = 1;
+
+    public $configOptions = [];
+
+    public function mount()
+    {
+        $this->authorize('view', $this->service);
+
+        if (!$this->service->upgradable) {
+            $this->notify(__('services.not_upgradable'), 'error', true);
+
+            return $this->redirect(route('services.show', $this->service), true);
+        }
+        $this->upgradeProduct = $this->service->product;
+        $this->upgrade = $this->service->product->id;
+        $this->totalToday();
+
+        // We only have upgradable config options if the product has any
+        if ($this->service->productUpgrades()->count() === 0) {
+            $this->nextStep();
+        }
+    }
+
+    #[Computed]
+    public function totalToday()
+    {
+        $upgrade = new ServiceUpgrade([
+            'service' => $this->service,
+            'product' => $this->upgradeProduct,
+        ]);
+
+        // Initialize empty configs collection
+        $configs = collect();
+
+        // Add config options to the temporary upgrade (without saving)
+        foreach ($this->configOptions as $optionId => $value) {
+            $option = $this->upgradeProduct->upgradableConfigOptions->where('id', $optionId)->first();
+            if ($option?->type === 'checkbox') {
+                $value = $value ? $option->children->first()?->id : null;
+            }
+            if (!$option || !$option->children->contains('id', $value)) {
+                continue;
+            }
+
+            $configs->push(new ServiceConfig([
+                'config_option_id' => $optionId,
+                'config_value_id' => $value,
+            ]));
+        }
+
+        $upgrade->setRelation('configs', $configs);
+
+        return $upgrade->calculatePrice();
+    }
+
+    // When upgrade changes, update the upgradeProduct
+    public function updatedUpgrade(int $upgrade)
+    {
+        // Check if the upgrade is valid
+        if (!$this->service->productUpgrades()->contains($upgrade) && $upgrade != $this->service->product_id) {
+            $this->notify(__('services.invalid_upgrade'), 'error');
+
+            return;
+        }
+        $this->upgradeProduct = Product::findOrFail($upgrade);
+    }
+
+    public function nextStep()
+    {
+        $currentConfigOptions = $this->service->configs->pluck('config_value_id', 'config_option_id')->toArray();
+        $this->configOptions = $this->upgradeProduct->upgradableConfigOptions->mapWithKeys(function ($option) use ($currentConfigOptions) {
+            if ($option->type === 'checkbox') {
+                return [
+                    $option->id => $option->children->contains('id', $currentConfigOptions[$option->id] ?? null),
+                ];
+            }
+
+            return [
+                $option->id => $currentConfigOptions[$option->id]
+                    ?? $this->configOptions[$option->id]
+                    ?? $option->children->first()->id,
+            ];
+        })->toArray();
+
+        $this->step++;
+    }
+
+    public function rules()
+    {
+        $rules = [
+            'upgradeProduct.id' => [
+                'required',
+                function ($attribute, $value, $fail) {
+                    $plan = $this->upgradeProduct->availablePlans()
+                        ->where('billing_period', $this->service->plan->billing_period)
+                        ->where('billing_unit', $this->service->plan->billing_unit)
+                        ->first();
+                    if (!$plan) {
+                        $fail(__('services.invalid_upgrade'));
+                    }
+                },
+            ],
+
+        ];
+        foreach ($this->upgradeProduct->upgradableConfigOptions as $option) {
+            if (in_array($option->type, ['text', 'number'])) {
+                $rules["configOptions.{$option->id}"] = ['required'];
+            } elseif ($option->type === 'checkbox') {
+                $rules["configOptions.{$option->id}"] = ['required', 'boolean'];
+            } else {
+                $rules["configOptions.{$option->id}"] = [
+                    'required',
+                    Rule::in($option->children->pluck('id')->toArray()),
+                ];
+            }
+        }
+
+        return $rules;
+    }
+
+    public function doUpgrade()
+    {
+        if (!$this->service->upgradable) {
+            $this->notify(__('services.not_upgradable'), 'error', true);
+
+            return $this->redirect(route('services.show', $this->service), true);
+        }
+
+        $this->validate();
+
+        DB::beginTransaction();
+        try {
+            $service = Service::where('id', $this->service->id)->lockForUpdate()->first();
+
+            // Validate upgradable again after locking the service
+            if ($service->upgrade()->where('status', ServiceUpgrade::STATUS_PENDING)->count() != 0) {
+                DB::rollBack();
+                $this->notify(__('services.not_upgradable'), 'error', true);
+
+                return $this->redirect(route('services.show', $this->service), true);
+            }
+
+            $upgradePlan = $this->upgradeProduct->availablePlans()
+                ->where('billing_period', $service->plan->billing_period)
+                ->where('billing_unit', $service->plan->billing_unit)
+                ->first();
+
+            // The old config options must be in upgradableConfigOptions
+            $serviceConfigOptions = $service->configs->pluck('config_value_id', 'config_option_id')->toArray();
+            $configOptions = collect($serviceConfigOptions)->filter(function ($value, $key) use ($serviceConfigOptions) {
+                return isset($serviceConfigOptions[$key]) && $this->upgradeProduct->upgradableConfigOptions->contains('id', $key);
+            })->toArray();
+            $upgradeConfigOptions = [];
+            foreach ($this->upgradeProduct->upgradableConfigOptions as $option) {
+                $value = $this->configOptions[$option->id] ?? null;
+                if ($option->type === 'checkbox') {
+                    $value = $value ? $option->children->first()?->id : null;
+                }
+                if ($value !== null) {
+                    $upgradeConfigOptions[$option->id] = $value;
+                }
+            }
+
+            // If the product did not change and the config options are the same, present the user with a message
+            if ($this->upgradeProduct->id === $service->product_id && $upgradeConfigOptions == $configOptions) {
+                // No changes made, clean rollback and exit safely
+                DB::rollBack();
+                $this->notify(__('services.upgrade_no_changes'), 'error');
+
+                return;
+            }
+
+            $upgrade = new ServiceUpgrade([
+                'service_id' => $service->id,
+                'product_id' => $this->upgradeProduct->id,
+                'plan_id' => $upgradePlan->id,
+            ]);
+            $upgrade->save();
+
+            foreach ($upgradeConfigOptions as $optionId => $value) {
+                $upgrade->configs()->create([
+                    'config_option_id' => $optionId,
+                    'config_value_id' => $value,
+                ]);
+            }
+            $price = $upgrade->calculatePrice();
+
+            if ($price->price <= 0) {
+                (new ServiceUpgradeService)->handle($upgrade);
+
+                if (!config('settings.credits_on_downgrade', true)) {
+                    DB::commit();
+                    $this->notify(__('services.upgrade_completed'), 'success', true);
+
+                    return $this->redirect(route('services.show', $service), true);
+                }
+
+                $user = User::where('id', Auth::id())->lockForUpdate()->first();
+                $credit = $user->credits()->where('currency_code', $price->currency->code)->first();
+
+                if ($credit) {
+                    $credit->increment('amount', abs($price->price));
+                } else {
+                    $user->credits()->create([
+                        'currency_code' => $price->currency->code,
+                        'amount' => abs($price->price),
+                    ]);
+                }
+
+                DB::commit();
+
+                if ($price->price < 0) {
+                    $this->notify(__('services.upgrade_completed_credited'), 'success', true);
+                } else {
+                    $this->notify(__('services.upgrade_completed'), 'success', true);
+                }
+
+                return $this->redirect(route('services.show', $service), true);
+            }
+
+            $invoice = new Invoice([
+                'currency_code' => $service->currency_code,
+                'status' => Invoice::STATUS_PENDING,
+                'due_at' => Carbon::now()->addDays(7),
+                'user_id' => $service->user_id,
+            ]);
+            $invoice->save();
+
+            $upgrade->invoice_id = $invoice->id;
+            $upgrade->save();
+
+            $invoice->items()->create([
+                'description' => 'Upgrade ' . $this->service->product->name . ' to ' . $this->upgradeProduct->name,
+                'price' => $price->price,
+                'quantity' => 1,
+                'reference_id' => $upgrade->id,
+                'reference_type' => ServiceUpgrade::class,
+            ]);
+
+            DB::commit();
+
+            $this->notify(__('services.upgrade_added_to_cart'), 'success', true);
+
+            return $this->redirect(route('invoices.show', $invoice));
+
+        } catch (\Exception $e) {
+            // Rollback the transaction safely on failure
+            DB::rollBack();
+
+            if ($e instanceof DisplayException) {
+                return $this->notify($e->getMessage(), 'error');
+            } else {
+                report($e);
+                $this->notify(__('product.order_error'));
+            }
+        }
+    }
+
+    public function render()
+    {
+        return view('services.upgrade')->layoutData([
+            'title' => 'Upgrade Service',
+            'sidebar' => true,
+        ]);
+    }
+}
