@@ -1,15 +1,25 @@
 @php
     $appName = config('app.name', 'EterHost');
+    $strikePct = max(0, min(60, (int) theme('strike_price_percent', 25)));
     $priceObj = $product->price();
     $formattedRp = strtoupper((string) ($priceObj->currency->code ?? '')) === 'IDR'
         ? 'Rp ' . number_format((float) $priceObj->price, 0, ',', '.')
         : (string) $priceObj->formatted->price;
 
+    $strikeRp = null;
+    if ($strikePct > 0 && $priceObj->available && !$priceObj->is_free && (float) $priceObj->price > 0) {
+        $rawAnchor = (float) $priceObj->price / (1 - ($strikePct / 100));
+        $strikeRp = strtoupper((string) ($priceObj->currency->code ?? '')) === 'IDR'
+            ? 'Rp ' . number_format(ceil($rawAnchor / 1000) * 1000, 0, ',', '.')
+            : number_format($rawAnchor, 2);
+    }
+
     $lower = strtolower((string) $product->name);
-    $spriteName = str_contains($lower, 'netherite') ? 'netherite'
-        : (str_contains($lower, 'diamond') ? 'diamond'
-        : (str_contains($lower, 'gold') ? 'gold'
-        : (str_contains($lower, 'iron') ? 'iron' : 'crimsonBlock')));
+    $spriteName = (str_contains($lower, 'netherite') || preg_match('/\b16\s*gb\b/', $lower)) ? 'netherite'
+        : ((str_contains($lower, 'diamond') || preg_match('/\b(8|12)\s*gb\b/', $lower)) ? 'diamond'
+        : ((str_contains($lower, 'gold') || preg_match('/\b(4|6)\s*gb\b/', $lower)) ? 'gold'
+        : ((str_contains($lower, 'iron') || preg_match('/\b2\s*gb\b/', $lower)) ? 'iron'
+        : ((str_contains($lower, 'copper') || preg_match('/\b1\s*gb\b/', $lower)) ? 'copper' : 'crimsonBlock'))));
 
     $productSchema = [
         '@context' => 'https://schema.org',
@@ -65,7 +75,13 @@
 
             <div>
                 <h1 class="px-title text-3xl sm:text-4xl text-base">{{ $product->name }}</h1>
-                <div class="flex items-baseline gap-2 mt-3">
+                @if ($strikeRp)
+                    <div class="flex items-center gap-2 mt-3">
+                        <span class="font-mono text-sm text-muted line-through tabular">{{ $strikeRp }}</span>
+                        <span class="px-2 py-0.5 text-xs font-bold bg-[#881B22] text-[#FFF7EE]">HEMAT {{ $strikePct }}%</span>
+                    </div>
+                @endif
+                <div class="flex items-baseline gap-2 {{ $strikeRp ? 'mt-1' : 'mt-3' }}">
                     <span class="font-mono text-3xl font-bold tabular tracking-tight text-[#F5BA26]">{{ $formattedRp }}</span>
                     @if ($priceObj->plan && $priceObj->plan->type === 'recurring')
                         <span class="font-pixel text-sm text-muted">

@@ -238,6 +238,8 @@ class EterHostExtensionsTest extends TestCase
         $homeResponse->assertSee('instagram.com/etershop.eu', false);
         $homeResponse->assertSee('instagram.com/eterpedia.mc', false);
         $homeResponse->assertSee('threads.net/@eterpedia.mc', false);
+        $homeResponse->assertSee('GRAND OPENING PROMO', false);
+        $homeResponse->assertSee('Gratis Migrasi Aternos', false);
 
         $loginResponse = $this->get(route('login'));
         $loginResponse->assertStatus(200);

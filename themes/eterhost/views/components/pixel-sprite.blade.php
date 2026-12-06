@@ -28,6 +28,30 @@
                 'p' => '#D0A2FF',
             ],
         ],
+        'copper' => [
+            'grid' => [
+                '............',
+                '............',
+                '...kkkkkkk..',
+                '..kccowwcck.',
+                '.kccwccccCk.',
+                'kCCCCCCCtCk.',
+                'kCccccccCCk.',
+                'kCCCCCCCCtk.',
+                '.kkkkkkkkk..',
+                '............',
+                '............',
+                '............',
+            ],
+            'palette' => [
+                'k' => $K,
+                'c' => '#DF7A4B',
+                'C' => '#A64D2B',
+                'o' => '#F5A06E',
+                'w' => '#FFE3C8',
+                't' => '#4CB89F',
+            ],
+        ],
         'iron' => [
             'grid' => [
                 '............',

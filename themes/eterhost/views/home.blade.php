@@ -6,16 +6,23 @@
     $ssoReady = class_exists(\Paymenter\Extensions\Others\PterodactylSso\PterodactylSso::class)
         && \Paymenter\Extensions\Others\PterodactylSso\PterodactylSso::isReady();
     $etershopUrl = trim((string) theme('etershop_url', 'https://eterverse.my.id'));
+    $strikePct = max(0, min(60, (int) theme('strike_price_percent', 25)));
     $firstCategory = $categories->first();
     $packagesUrl = $firstCategory
         ? route('category.show', ['category' => $firstCategory->slug])
         : '#kategori-hosting';
 
-    $formatRupiahAmount = function ($amount, $currencyObj = null) {
-        if ($currencyObj && strtoupper((string) ($currencyObj->code ?? '')) === 'IDR') {
-            return 'Rp ' . number_format((float) $amount, 0, ',', '.');
-        }
+    $formatRupiahAmount = function ($amount) {
         return 'Rp ' . number_format((float) $amount, 0, ',', '.');
+    };
+
+    $calcStrikePrice = function ($amount) use ($strikePct, $formatRupiahAmount) {
+        if ($strikePct <= 0 || (float) $amount <= 0) {
+            return null;
+        }
+        $raw = (float) $amount / (1 - ($strikePct / 100));
+        $rounded = ceil($raw / 1000) * 1000;
+        return $formatRupiahAmount($rounded);
     };
 
     $calcCatalog = collect();
@@ -29,7 +36,8 @@
             ->get();
 
         $lowestPrice = null;
-        $lowestCurrency = null;
+        $minGb = null;
+        $maxGb = null;
 
         foreach ($catProducts as $prod) {
             $priceObj = $prod->price();
@@ -37,7 +45,6 @@
                 $val = (float) $priceObj->price;
                 if ($lowestPrice === null || $val < $lowestPrice) {
                     $lowestPrice = $val;
-                    $lowestCurrency = $priceObj->currency;
                 }
             }
 
@@ -45,9 +52,11 @@
             $gb = 0;
             if (preg_match('/(\d+)\s*GB/i', $text, $m)) {
                 $gb = (int) $m[1];
+                $minGb = $minGb === null ? $gb : min($minGb, $gb);
+                $maxGb = $maxGb === null ? $gb : max($maxGb, $gb);
             }
             $priceLabel = $priceObj->available
-                ? ($priceObj->is_free ? 'Gratis' : (strtoupper((string) ($priceObj->currency->code ?? '')) === 'IDR' ? $formatRupiahAmount($priceObj->price, $priceObj->currency) : (string) $priceObj->formatted->price))
+                ? ($priceObj->is_free ? 'Gratis' : (strtoupper((string) ($priceObj->currency->code ?? '')) === 'IDR' ? $formatRupiahAmount($priceObj->price) : (string) $priceObj->formatted->price))
                 : 'Hubungi Admin';
 
             $calcCatalog->push([
@@ -58,16 +67,31 @@
             ]);
         }
 
+        $isPrivate = str_contains(strtolower($cat->name . ' ' . $cat->slug), 'private')
+            || str_contains(strtolower($cat->name . ' ' . $cat->slug), 'dedicated');
+
+        $ramRange = ($minGb !== null && $maxGb !== null)
+            ? ($minGb === $maxGb ? "{$minGb} GB RAM" : "{$minGb}-{$maxGb} GB RAM")
+            : ($isPrivate ? '6-16 GB RAM' : '1-16 GB RAM');
+
         $categoryCards->push([
             'category' => $cat,
+            'is_private' => $isPrivate,
+            'ram_range' => $ramRange,
+            'badge' => $isPrivate ? '1 VPS Khusus Tanpa Tetangga' : 'Berbagi Mesin Anti-Lag',
             'count' => $catProducts->count(),
-            'names' => $catProducts->pluck('name')->take(4)->all(),
-            'starting_price' => $lowestPrice !== null ? $formatRupiahAmount($lowestPrice, $lowestCurrency) : null,
+            'names' => $catProducts->pluck('name')->take(5)->all(),
+            'starting_price' => $lowestPrice !== null ? $formatRupiahAmount($lowestPrice) : null,
+            'starting_strike' => $lowestPrice !== null ? $calcStrikePrice($lowestPrice) : null,
             'url' => route('category.show', ['category' => $cat->slug]),
         ]);
     }
 
     $faqItems = [
+        [
+            'q' => 'Apa bedanya Server Mabar (Hemat) dan Server Private (1 Mesin Khusus)?',
+            'a' => 'Server Mabar (1-16 GB) cocok untuk mabar santai, SMP survival, atau circle pelajar karena harganya hemat dan tetap dibatasi jumlah server per mesin agar tidak lag. Sedangkan Server Private (6-16 GB) memberi kamu 1 mesin VPS utuh khusus milik server kamu sendiri tanpa tetangga, pas untuk modpack berat atau komunitas besar.',
+        ],
         [
             'q' => 'Apakah halaman beli paket dan panel kontrol server itu berbeda?',
             'a' => $ssoReady
@@ -75,20 +99,16 @@
                 : 'Ya. Website ini dipakai untuk pilih paket, bayar QRIS, dan perpanjang server. Setelah lunas, akun Panel Kontrol Server otomatis dibuatkan dengan email yang sama. Kamu cukup cek email untuk atur password panel sekali saja, lalu bisa nyalakan server dan salin IP langsung dari panel.',
         ],
         [
-            'q' => 'Bisa pasang plugin atau mod sendiri di server Minecraft?',
-            'a' => 'Bisa banget. Setiap server mendapat akses penuh ke Panel Kontrol lengkap dengan File Manager & SFTP untuk upload plugin (.jar), mod Forge/Fabric, datapack, maupun world lokal kamu.',
+            'q' => 'Bisa bantu pindahin world dari Aternos atau pasang plugin/mod?',
+            'a' => 'Bisa banget! Kami bantu migrasi gratis dari Aternos atau world lokal kamu. Tim support di Discord ramah buat pemula, siap bantu setting plugin dasar, dan di dashboard juga tersedia AI Crash Log Helper.',
         ],
         [
             'q' => 'Apakah bisa ganti versi Java atau mabar bareng Bedrock (HP/Console)?',
             'a' => 'Bisa. Kamu bisa pakai PaperMC, Purpur, Spigot, Forge, Fabric, hingga Bedrock Edition atau pasang plugin GeyserMC supaya pemain HP dan PC bisa mabar bareng dalam satu world.',
         ],
         [
-            'q' => 'Kalau bayar pakai QRIS, apakah server langsung aktif otomatis?',
-            'a' => 'Ya. Setelah scan QRIS berhasil lewat DANA, GoPay, OVO, ShopeePay, atau Mobile Banking, tagihan otomatis lunas dan server langsung dibuat otomatis oleh sistem dalam hitungan detik.',
-        ],
-        [
-            'q' => 'Kalau nanti teman mabar makin ramai, bisa upgrade RAM tanpa reset world?',
-            'a' => 'Bisa. Semua file world, konfigurasi plugin, dan data pemain tetap aman tersimpan di SSD NVMe saat kamu upgrade paket RAM kapan pun dibutuhkan.',
+            'q' => 'Bagaimana kalau ping kurang cocok atau telat perpanjang server?',
+            'a' => 'Ada Garansi 24 Jam untuk pindah node gratis atau refund jika ping/TPS bermasalah saat awal main. Jika suatu saat telat perpanjang, world kamu tetap disimpan aman dengan Auto-Backup hingga 7 hari masa tenggang.',
         ],
     ];
 
@@ -112,7 +132,7 @@
 
 <div class="flex flex-col">
     {{-- =======================================================================
-         1. NETHER HERO BAND (Mobile-Perfected + Floating Transparent Portal Island)
+         1. NETHER HERO BAND (Clean Headline + Floating Transparent Portal Island)
          ======================================================================= --}}
     <section class="nether-band pt-8 pb-12 sm:py-12 lg:py-16 overflow-hidden" aria-labelledby="hero-heading">
         <div class="container">
@@ -154,28 +174,28 @@
                             <x-pixel-icon name="bolt" size="15" class="text-[#F5BA26] mt-0.5" />
                             <div>
                                 <dt class="text-[13px] sm:text-sm font-bold text-base leading-tight">Langsung Aktif</dt>
-                                <dd class="text-xs text-muted mt-0.5">Otomatis setelah QRIS</dd>
+                                <dd class="text-xs text-muted mt-0.5">Otomatis via QRIS</dd>
                             </div>
                         </div>
                         <div class="flex items-start gap-2">
                             <x-pixel-icon name="flame" size="15" class="text-[#EA5945] mt-0.5" />
                             <div>
-                                <dt class="text-[13px] sm:text-sm font-bold text-base leading-tight">NVMe Gen4</dt>
-                                <dd class="text-xs text-muted mt-0.5">Load chunk ngebut</dd>
+                                <dt class="text-[13px] sm:text-sm font-bold text-base leading-tight">Auto-Backup</dt>
+                                <dd class="text-xs text-muted mt-0.5">World aman terjaga</dd>
                             </div>
                         </div>
                         <div class="flex items-start gap-2">
                             <x-pixel-icon name="globe" size="15" class="text-[#2EB8B0] mt-0.5" />
                             <div>
-                                <dt class="text-[13px] sm:text-sm font-bold text-base leading-tight">Node SG &amp; ID</dt>
-                                <dd class="text-xs text-muted mt-0.5">Ping lokal rendah</dd>
+                                <dt class="text-[13px] sm:text-sm font-bold text-base leading-tight">Java &amp; Bedrock</dt>
+                                <dd class="text-xs text-muted mt-0.5">Mabar PC &amp; HP</dd>
                             </div>
                         </div>
                         <div class="flex items-start gap-2">
                             <x-pixel-icon name="shield" size="15" class="text-[#F5BA26] mt-0.5" />
                             <div>
-                                <dt class="text-[13px] sm:text-sm font-bold text-base leading-tight">Java &amp; Bedrock</dt>
-                                <dd class="text-xs text-muted mt-0.5">Support PC &amp; HP</dd>
+                                <dt class="text-[13px] sm:text-sm font-bold text-base leading-tight">Garansi 24 Jam</dt>
+                                <dd class="text-xs text-muted mt-0.5">Pindah node / refund</dd>
                             </div>
                         </div>
                     </dl>
@@ -205,57 +225,14 @@
         </div>
     </section>
 
-    <div class="container space-y-16 sm:space-y-20 pt-12 sm:pt-16">
+    <div class="container space-y-16 sm:space-y-20 pt-10 sm:pt-14">
         {{-- =====================================================================
-             2. 3 LANGKAH GAMPANG MULAI MABAR (Ramah Buyer Awam / Pertama Kali)
+             2. GRAND OPENING PROMO BANNER (Configurable from Admin Panel)
              ===================================================================== --}}
-        <section aria-labelledby="steps-heading" class="space-y-6">
-            <div class="max-w-2xl">
-                <p class="text-xs font-bold uppercase tracking-wider text-[#F5BA26] flex items-center gap-2">
-                    <x-pixel-icon name="spark" size="13" />
-                    <span>Gampang untuk Pemula</span>
-                </p>
-                <h2 id="steps-heading" class="px-title text-2xl sm:text-3xl text-base mt-1.5">
-                    Baru Pertama Kali Sewa Server? Cuma 3 Langkah
-                </h2>
-            </div>
-
-            <ol class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-                <li class="px-flat p-5 sm:p-6 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="px-chip px-chip-gold font-mono">01</span>
-                        <x-pixel-sprite name="gold" size="28" />
-                    </div>
-                    <h3 class="text-lg font-bold text-base">Pilih Paket atau Hitung RAM</h3>
-                    <p class="text-sm text-[#D8C7BD] leading-relaxed">
-                        Bingung pilih RAM? Pakai kalkulator di bawah atau pilih paket di halaman katalog sesuai jumlah teman mabar kamu.
-                    </p>
-                </li>
-                <li class="px-flat p-5 sm:p-6 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="px-chip px-chip-crimson font-mono">02</span>
-                        <x-pixel-icon name="qris" size="24" class="text-[#F5BA26]" />
-                    </div>
-                    <h3 class="text-lg font-bold text-base">Scan QRIS, Langsung Lunas</h3>
-                    <p class="text-sm text-[#D8C7BD] leading-relaxed">
-                        Bayar lewat DANA, GoPay, OVO, ShopeePay, atau mobile banking. Tidak perlu kirim bukti transfer ke admin.
-                    </p>
-                </li>
-                <li class="px-flat p-5 sm:p-6 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="px-chip px-chip-warped font-mono">03</span>
-                        <x-pixel-sprite name="netherPortal" size="28" />
-                    </div>
-                    <h3 class="text-lg font-bold text-base">Buka Panel &amp; Salin IP Server</h3>
-                    <p class="text-sm text-[#D8C7BD] leading-relaxed">
-                        Akun Panel Kontrol otomatis dibuat dengan email kamu. Atur password sekali lewat email, salin IP, lalu langsung mabar!
-                    </p>
-                </li>
-            </ol>
-        </section>
+        <x-promo-banner :ctaUrl="$packagesUrl" />
 
         {{-- =====================================================================
-             3. ENTRY KATALOG LAYANAN (Link ke Halaman Paket Khusus, Bukan Dump Kartu)
+             3. ENTRY KATALOG LAYANAN (Shared Mabar 1-16 GB vs Private 6-16 GB)
              ===================================================================== --}}
         @if ($categoryCards->isNotEmpty())
             <section id="kategori-hosting" class="scroll-mt-24 space-y-6" aria-labelledby="kategori-heading">
@@ -263,43 +240,52 @@
                     <div>
                         <p class="text-xs font-bold uppercase tracking-wider text-[#EA5945] flex items-center gap-2">
                             <x-pixel-icon name="chest" size="14" />
-                            <span>Katalog Layanan</span>
+                            <span>Pilih Jenis Server</span>
                         </p>
                         <h2 id="kategori-heading" class="px-title text-2xl sm:text-3xl text-base mt-1.5">
-                            Siap Pilih Paket Server Minecraft?
+                            Pilih Paket yang Paling Pas Buat Circle Kamu
                         </h2>
+                        <p class="text-sm text-muted mt-1.5 max-w-2xl">
+                            Mau hemat buat mabar bareng teman, atau punya 1 mesin khusus tanpa tetangga buat modpack berat? Semua tersedia.
+                        </p>
                     </div>
-                    <a href="{{ $packagesUrl }}" wire:navigate class="text-sm font-bold text-[#F5BA26] hover:underline inline-flex items-center gap-1.5">
-                        <span>Buka semua paket</span>
+                    <a href="{{ $packagesUrl }}" wire:navigate class="text-sm font-bold text-[#F5BA26] hover:underline inline-flex items-center gap-1.5 shrink-0">
+                        <span>Buka katalog paket</span>
                         <x-pixel-icon name="arrow-right" size="12" />
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 {{ $categoryCards->count() > 1 ? 'md:grid-cols-2' : '' }} gap-6">
+                <div class="grid grid-cols-1 {{ $categoryCards->count() > 1 ? 'lg:grid-cols-2' : '' }} gap-6 items-stretch">
                     @foreach ($categoryCards as $entry)
                         @php $cat = $entry['category']; @endphp
-                        <div class="px-panel-gold p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                            <div class="space-y-3 max-w-2xl">
-                                <div class="flex items-center gap-3.5">
+                        <article class="{{ $entry['is_private'] ? 'px-panel' : 'px-panel-gold' }} p-6 sm:p-7 flex flex-col justify-between gap-6">
+                            <div class="space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="px-chip {{ $entry['is_private'] ? 'px-chip-warped' : 'px-chip-gold' }}">
+                                        <span>{{ $entry['badge'] }}</span>
+                                    </span>
+                                    <span class="font-mono text-xs font-bold text-[#DECFC6]">{{ $entry['ram_range'] }}</span>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
                                     @if ($cat->image)
                                         <img src="{{ Storage::url($cat->image) }}" alt="{{ $cat->name }}" class="w-12 h-12 object-cover shrink-0">
+                                    @elseif ($entry['is_private'])
+                                        <x-pixel-sprite name="netherite" size="42" class="shrink-0 mt-0.5" />
                                     @else
-                                        <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                                            <x-pixel-sprite name="iron" size="28" />
-                                            <x-pixel-sprite name="gold" size="28" />
-                                            <x-pixel-sprite name="diamond" size="28" />
-                                            <x-pixel-sprite name="netherite" size="28" />
-                                        </div>
+                                        <x-pixel-sprite name="gold" size="42" class="shrink-0 mt-0.5" />
                                     @endif
-                                    <div>
-                                        <h3 class="text-xl sm:text-2xl font-extrabold text-base">{{ $cat->name }}</h3>
+                                    <div class="min-w-0">
+                                        <h3 class="text-xl sm:text-2xl font-extrabold text-base leading-tight">{{ $cat->name }}</h3>
                                         @if ($entry['starting_price'])
-                                            <p class="text-sm text-muted">
-                                                Mulai <strong class="font-mono text-[#F5BA26]">{{ $entry['starting_price'] }}</strong> / bulan
-                                                @if ($entry['count'] > 0)
-                                                    &middot; {{ $entry['count'] }} pilihan tier
+                                            <div class="flex flex-wrap items-baseline gap-2 mt-1.5">
+                                                <span class="text-xs text-muted">Mulai</span>
+                                                @if ($entry['starting_strike'])
+                                                    <span class="font-mono text-xs text-muted line-through">{{ $entry['starting_strike'] }}</span>
                                                 @endif
-                                            </p>
+                                                <strong class="font-mono text-lg font-bold text-[#F5BA26]">{{ $entry['starting_price'] }}</strong>
+                                                <span class="text-xs text-muted">/ bulan</span>
+                                            </div>
                                         @endif
                                     </div>
                                 </div>
@@ -319,31 +305,81 @@
                                 @endif
                             </div>
 
-                            <div class="shrink-0">
-                                <a href="{{ $entry['url'] }}" wire:navigate class="px-btn px-btn-gold w-full lg:w-auto px-6">
+                            <div class="pt-2">
+                                <a href="{{ $entry['url'] }}" wire:navigate
+                                    class="px-btn {{ $entry['is_private'] ? 'px-btn-warped' : 'px-btn-gold' }} w-full">
                                     <x-pixel-icon name="server" size="15" />
-                                    <span>Lihat Daftar Paket</span>
+                                    <span>Lihat Paket {{ $cat->name }}</span>
                                     <x-pixel-icon name="arrow-right" size="13" />
                                 </a>
                             </div>
-                        </div>
+                        </article>
                     @endforeach
                 </div>
             </section>
         @endif
 
         {{-- =====================================================================
-             4. INTERACTIVE RAM CALCULATOR (Mobile-First Grid & Crisp Typography)
+             4. 3 LANGKAH GAMPANG MULAI MABAR (Ramah Buyer Awam / Pertama Kali)
+             ===================================================================== --}}
+        <section aria-labelledby="steps-heading" class="space-y-6">
+            <div class="max-w-2xl">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#F5BA26] flex items-center gap-2">
+                    <x-pixel-icon name="spark" size="13" />
+                    <span>Gampang untuk Pemula</span>
+                </p>
+                <h2 id="steps-heading" class="px-title text-2xl sm:text-3xl text-base mt-1.5">
+                    Baru Pertama Kali Sewa Server? Cuma 3 Langkah
+                </h2>
+            </div>
+
+            <ol class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                <li class="px-flat p-5 sm:p-6 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="px-chip px-chip-gold font-mono">01</span>
+                        <x-pixel-sprite name="copper" size="28" />
+                    </div>
+                    <h3 class="text-lg font-bold text-base">Pilih Paket atau Hitung RAM</h3>
+                    <p class="text-sm text-[#D8C7BD] leading-relaxed">
+                        Bingung pilih RAM? Geser kalkulator di bawah sesuai jumlah teman mabar kamu. Punya world Aternos? Kami bantu pindah gratis!
+                    </p>
+                </li>
+                <li class="px-flat p-5 sm:p-6 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="px-chip px-chip-crimson font-mono">02</span>
+                        <x-pixel-icon name="qris" size="24" class="text-[#F5BA26]" />
+                    </div>
+                    <h3 class="text-lg font-bold text-base">Scan QRIS, Langsung Lunas</h3>
+                    <p class="text-sm text-[#D8C7BD] leading-relaxed">
+                        Bayar lewat DANA, GoPay, OVO, ShopeePay, atau mobile banking. Otomatis lunas tanpa kirim bukti transfer ke admin.
+                    </p>
+                </li>
+                <li class="px-flat p-5 sm:p-6 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="px-chip px-chip-warped font-mono">03</span>
+                        <x-pixel-sprite name="netherPortal" size="28" />
+                    </div>
+                    <h3 class="text-lg font-bold text-base">1-Klik Masuk Panel &amp; Mabar!</h3>
+                    <p class="text-sm text-[#D8C7BD] leading-relaxed">
+                        Klik Buka Panel dari dashboard, salin IP server ke Minecraft (PC atau HP), dan langsung main bareng teman!
+                    </p>
+                </li>
+            </ol>
+        </section>
+
+        {{-- =====================================================================
+             5. INTERACTIVE RAM CALCULATOR (Mobile-First Grid & Crisp Typography)
              ===================================================================== --}}
         <section id="kalkulator-ram" class="scroll-mt-24" aria-labelledby="calc-heading"
             x-data="{
-                players: 12,
+                players: 10,
                 type: 'paper',
                 catalog: @js($calcCatalog),
                 get recommendedRam() {
                     let base = 2;
                     if (this.type === 'paper') {
-                        if (this.players <= 8) base = 2;
+                        if (this.players <= 4) base = 1;
+                        else if (this.players <= 8) base = 2;
                         else if (this.players <= 20) base = 4;
                         else if (this.players <= 45) base = 8;
                         else if (this.players <= 80) base = 12;
@@ -355,9 +391,9 @@
                         else if (this.players <= 60) base = 12;
                         else base = 16;
                     } else {
-                        if (this.players <= 6) base = 8;
-                        else if (this.players <= 15) base = 10;
-                        else if (this.players <= 30) base = 12;
+                        if (this.players <= 8) base = 6;
+                        else if (this.players <= 20) base = 8;
+                        else if (this.players <= 40) base = 12;
                         else base = 16;
                     }
                     return base;
@@ -367,20 +403,22 @@
                 },
                 get tierName() {
                     const r = this.recommendedRam;
-                    if (r <= 2) return 'Iron Tier (Starter)';
-                    if (r <= 4) return 'Gold Tier (Populer SMP)';
-                    if (r <= 8) return 'Diamond Tier (Modpack)';
-                    return 'Netherite Tier (Komunitas)';
+                    if (r <= 1) return 'Copper 1 GB (Mabar Hemat)';
+                    if (r <= 2) return 'Iron 2 GB (Starter SMP)';
+                    if (r <= 4) return 'Gold 4 GB (Populer SMP)';
+                    if (r <= 6) return 'Private 6 GB (Tanpa Tetangga)';
+                    if (r <= 8) return 'Diamond / Private 8 GB';
+                    return 'Netherite 12-16 GB';
                 },
                 get typeLabel() {
-                    if (this.type === 'paper') return 'Vanilla / PaperMC (Plugin)';
+                    if (this.type === 'paper') return 'Survival / PaperMC (Plugin)';
                     if (this.type === 'mod_light') return 'Modpack Ringan (20-80 Mod)';
                     return 'Modpack Berat (100+ Mod)';
                 },
                 get tipText() {
                     if (this.type === 'paper') return 'Paling pas buat mabar survival & pasang plugin populer. Ringan dan TPS tetap mulus 20.';
                     if (this.type === 'mod_light') return 'Cocok untuk Fabric/Forge seperti Create, Cobblemon, atau BetterMC Lite bersama teman.';
-                    return 'Modpack besar seperti RLCraft atau All The Mods butuh RAM lega agar chunk load tanpa freeze.';
+                    return 'Untuk modpack berat seperti RLCraft atau All The Mods, sangat disarankan Server Private (1 mesin khusus) agar CPU lega.';
                 },
                 get matchedProduct() {
                     if (!this.catalog || !this.catalog.length) return null;
@@ -402,22 +440,22 @@
                     </div>
 
                     <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 shrink-0">
-                        <button type="button" @click="players = 5; type = 'paper'"
+                        <button type="button" @click="players = 4; type = 'paper'"
                             class="px-slot px-3 py-2 text-xs font-semibold text-center whitespace-nowrap cursor-pointer"
-                            :class="players <= 8 && type === 'paper' ? 'is-selected text-[#F5BA26]' : 'text-muted'">
-                            Mabar 5 Orang
+                            :class="players <= 4 && type === 'paper' ? 'is-selected text-[#F5BA26]' : 'text-muted'">
+                            Mabar 4 Orang
                         </button>
-                        <button type="button" @click="players = 18; type = 'paper'"
+                        <button type="button" @click="players = 15; type = 'paper'"
                             class="px-slot px-3 py-2 text-xs font-semibold text-center whitespace-nowrap cursor-pointer"
-                            :class="players > 8 && players <= 25 && type === 'paper' ? 'is-selected text-[#F5BA26]' : 'text-muted'">
-                            SMP 20 Orang
+                            :class="players > 4 && players <= 25 && type === 'paper' ? 'is-selected text-[#F5BA26]' : 'text-muted'">
+                            SMP 15 Orang
                         </button>
-                        <button type="button" @click="players = 20; type = 'mod_light'"
+                        <button type="button" @click="players = 15; type = 'mod_light'"
                             class="px-slot px-3 py-2 text-xs font-semibold text-center whitespace-nowrap cursor-pointer"
                             :class="type === 'mod_light' ? 'is-selected text-[#F5BA26]' : 'text-muted'">
                             Modpack Ringan
                         </button>
-                        <button type="button" @click="players = 40; type = 'mod_heavy'"
+                        <button type="button" @click="players = 25; type = 'mod_heavy'"
                             class="px-slot px-3 py-2 text-xs font-semibold text-center whitespace-nowrap cursor-pointer"
                             :class="type === 'mod_heavy' ? 'is-selected text-[#F5BA26]' : 'text-muted'">
                             Modpack Berat
@@ -522,7 +560,7 @@
         </section>
 
         {{-- =====================================================================
-             5. NETHER INFRASTRUCTURE SHOWCASE (Open 2-Col Layout)
+             6. EKOSISTEM ETERSHOP & KEUNGGULAN UTAMA (Open 2-Col Layout)
              ===================================================================== --}}
         <section aria-labelledby="infra-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div class="lg:col-span-5">
@@ -539,38 +577,38 @@
                 <div>
                     <p class="text-xs font-bold uppercase tracking-wider text-[#EA5945] flex items-center gap-2">
                         <x-pixel-icon name="flame" size="14" />
-                        <span>Ekosistem Resmi EterShop</span>
+                        <span>Kenapa Pilih EterHost?</span>
                     </p>
                     <h2 id="infra-heading" class="px-title text-2xl sm:text-3xl lg:text-4xl text-base mt-1.5">
-                        Dibangun Khusus untuk Pemain Minecraft Indonesia
+                        Bukan Sekadar Murah, tapi Nyaman &amp; Dijamin Aman
                     </h2>
                     <p class="text-sm sm:text-base text-[#D8C7BD] mt-2.5 leading-relaxed">
-                        EterHost adalah layanan hosting resmi dari keluarga EterShop. Fokus kami sederhana: world mabar tetap stabil, panel gampang dipahami pemula, dan pembayaran QRIS langsung aktif tanpa menunggu admin online.
+                        Sebagai bagian resmi dari ekosistem EterShop, kami membangun EterHost supaya pemain baru maupun komunitas lama bisa fokus main tanpa drama lag, bingung setting, atau takut world hilang.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 pt-4 border-t border-neutral/70">
                     <div class="space-y-1.5">
-                        <x-pixel-icon name="qris" size="18" class="text-[#F5BA26]" />
-                        <h3 class="text-sm font-bold text-base">QRIS Tanpa Ribet</h3>
-                        <p class="text-xs text-muted leading-relaxed">Scan dari DANA, GoPay, OVO, ShopeePay, atau mobile banking langsung lunas.</p>
+                        <x-pixel-icon name="shield" size="18" class="text-[#F5BA26]" />
+                        <h3 class="text-sm font-bold text-base">Auto-Backup &amp; Garansi 24 Jam</h3>
+                        <p class="text-xs text-muted leading-relaxed">World aman dengan backup berkala plus garansi pindah node atau refund 24 jam.</p>
                     </div>
                     <div class="space-y-1.5">
                         <x-pixel-icon name="panel" size="18" class="text-[#2EB8B0]" />
-                        <h3 class="text-sm font-bold text-base">Panel Kontrol Simpel</h3>
-                        <p class="text-xs text-muted leading-relaxed">Nyalakan server, salin IP, upload mod/plugin, dan backup world dari HP atau PC.</p>
+                        <h3 class="text-sm font-bold text-base">Support Ramah + AI Helper</h3>
+                        <p class="text-xs text-muted leading-relaxed">Gratis bantu migrasi Aternos, pasang plugin dasar di Discord, dan cek crash log otomatis.</p>
                     </div>
                     <div class="space-y-1.5">
-                        <x-pixel-icon name="shield" size="18" class="text-[#EA5945]" />
-                        <h3 class="text-sm font-bold text-base">Bebas Ganti Versi</h3>
-                        <p class="text-xs text-muted leading-relaxed">Pindah Paper, Purpur, Forge, Fabric, atau Bedrock kapan pun dibutuhkan.</p>
+                        <x-pixel-icon name="chest" size="18" class="text-[#EA5945]" />
+                        <h3 class="text-sm font-bold text-base">Bonus EterShop &amp; Referral</h3>
+                        <p class="text-xs text-muted leading-relaxed">Dapat voucher belanja EterShop plus diskon Rp 5.000 tiap ajak teman sewa server.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         {{-- =====================================================================
-             6. FAQ SECTION (Matches FAQPage JSON-LD 1:1)
+             7. FAQ SECTION (Matches FAQPage JSON-LD 1:1)
              ===================================================================== --}}
         <section id="faq" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" aria-labelledby="faq-heading">
             <div class="lg:col-span-4 space-y-3">
@@ -582,7 +620,7 @@
                     FAQ Seputar Hosting Minecraft
                 </h2>
                 <p class="text-sm text-muted leading-relaxed">
-                    Masih ragu soal cara login panel, pasang modpack, atau bayar QRIS? Cek jawaban cepat di samping atau hubungi kami di Client Area.
+                    Masih ragu soal beda Server Mabar vs Private, cara pindah world Aternos, atau bayar QRIS? Cek jawaban cepat di samping.
                 </p>
                 @if(!empty($etershopUrl))
                     <div class="pt-2">

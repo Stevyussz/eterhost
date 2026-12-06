@@ -95,6 +95,42 @@ return [
             'default' => 'EterHost oleh EterShop: hosting server Minecraft Indonesia & Singapore anti-lag NVMe Gen4. Support PaperMC, Purpur, Forge, Fabric & Bedrock. Bayar QRIS langsung aktif!',
             'description' => 'Deskripsi meta default untuk Google Search, WhatsApp, dan Discord.',
         ],
+        [
+            'name' => 'promo_banner_enabled',
+            'label' => 'Tampilkan Banner Promo',
+            'type' => 'checkbox',
+            'default' => true,
+            'database_type' => 'boolean',
+            'description' => 'Tampilkan banner promo Grand Opening & benefit di Beranda serta Halaman Paket.',
+        ],
+        [
+            'name' => 'promo_badge_label',
+            'label' => 'Label Badge Promo',
+            'type' => 'text',
+            'default' => 'GRAND OPENING PROMO',
+            'description' => 'Teks singkat pada badge promo (mis. GRAND OPENING PROMO / PROMO MABAR).',
+        ],
+        [
+            'name' => 'promo_banner_title',
+            'label' => 'Judul Banner Promo',
+            'type' => 'text',
+            'default' => 'Hemat 25% Semua Paket + Gratis Migrasi Aternos & Bonus Voucher EterShop!',
+            'description' => 'Judul utama banner promo di beranda dan katalog paket.',
+        ],
+        [
+            'name' => 'promo_banner_subtitle',
+            'label' => 'Subjudul Banner Promo',
+            'type' => 'text',
+            'default' => 'Ajak 1 teman sewa = sama-sama dapat diskon perpanjangan Rp 5.000. Dilengkapi Auto-Backup & Garansi 24 Jam.',
+            'description' => 'Deskripsi singkat penawaran promo, referral, dan garansi.',
+        ],
+        [
+            'name' => 'strike_price_percent',
+            'label' => 'Persentase Harga Coret (Price Anchoring %)',
+            'type' => 'text',
+            'default' => '25',
+            'description' => 'Tampilkan harga coret perbandingan di kartu paket (mis. 25 untuk Hemat 25%). Isi 0 untuk menyembunyikan harga coret.',
+        ],
         // Light mode fallback (Warm Nether Sandstone)
         [
             'name' => 'primary',
