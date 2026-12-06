@@ -1,6 +1,7 @@
 /.phpunit.cache
 /node_modules
 /public/default/*
+/public/eterhost/*
 /public/hot
 /public/storage
 /storage/*.key
@@ -25,4 +26,5 @@ extensions/Others/Pages
 extensions/Servers/LicenseManager
 extensions/Servers/Proxmox
 !themes/default
+!themes/eterhost
 .DS_Store

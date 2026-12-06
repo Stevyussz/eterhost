@@ -1,2 +1,14 @@
 User-agent: *
-Disallow:
+Allow: /
+Allow: /products/
+Disallow: /admin
+Disallow: /cart
+Disallow: /dashboard
+Disallow: /invoices
+Disallow: /services
+Disallow: /tickets
+Disallow: /account
+Disallow: /login
+Disallow: /register
+Disallow: /password
+Disallow: /extensions/

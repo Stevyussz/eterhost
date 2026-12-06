@@ -1,0 +1,155 @@
+/* ============================================================================
+   EterHost Nether Edition - Drop-in Theme for Pterodactyl Panel v1.11+
+   Matches billing.eterverse.my.id (Polished Blackstone + Crimson + Nether Gold)
+   Place at: /var/www/pterodactyl/public/eterhost/eterhost-panel.css
+   ============================================================================ */
+
+:root {
+    --eh-bg: #150f13;
+    --eh-panel: #21171d;
+    --eh-panel-2: #2c1f27;
+    --eh-slot: #110b0f;
+    --eh-border: #4c3643;
+    --eh-text: #f7ede2;
+    --eh-muted: #ccb8ae;
+    --eh-crimson: #cf372e;
+    --eh-crimson-dark: #881b22;
+    --eh-gold: #f5ba26;
+    --eh-warped: #18827e;
+}
+
+html,
+body,
+#app {
+    background-color: var(--eh-bg) !important;
+    color: var(--eh-text) !important;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+h1, h2, h3 {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, sans-serif !important;
+}
+
+code,
+pre,
+.xterm,
+.font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace !important;
+}
+
+/* Top Navigation Bar: Crimson Nylium Identity Header */
+div[class*="NavigationBar"],
+nav[class*="Navigation"] {
+    background-color: var(--eh-crimson-dark) !important;
+    border-bottom: 3px solid #591016 !important;
+    box-shadow: 0 4px 0 0 #080507 !important;
+}
+
+/* Sub-navigation bar (Console / Files / Databases / Backups / Settings) */
+div[class*="SubNavigation"] {
+    background-color: var(--eh-panel) !important;
+    border-bottom: 2px solid var(--eh-border) !important;
+}
+div[class*="SubNavigation"] a.active,
+div[class*="SubNavigation"] a:hover {
+    color: var(--eh-gold) !important;
+    box-shadow: inset 0 -3px 0 0 var(--eh-gold) !important;
+}
+
+/* Cards, Server Rows & Content Boxes (0px Sharp Nether Geometry) */
+.bg-neutral-700,
+.bg-neutral-800,
+.bg-gray-700,
+.bg-gray-800,
+div[class*="TitledGreyBox"],
+div[class*="GreyRowBox"],
+a[class*="ServerRow"] {
+    background-color: var(--eh-panel) !important;
+    border-color: var(--eh-border) !important;
+    border-radius: 0 !important;
+}
+
+.bg-neutral-900,
+.bg-gray-900 {
+    background-color: var(--eh-slot) !important;
+    border-color: var(--eh-border) !important;
+}
+
+/* Console Output Container */
+div[class*="Console"] .xterm-viewport,
+div[class*="TerminalDiv"] {
+    background-color: #0e090c !important;
+    border: 2px solid var(--eh-border) !important;
+    border-radius: 0 !important;
+}
+
+/* Primary Buttons (Start / Save / Submit) */
+button[class*="Button__ButtonStyle"],
+button[class*="PrimaryButton"] {
+    border-radius: 0 !important;
+    font-weight: 700 !important;
+}
+
+button[class*="bg-primary-500"],
+button[class*="bg-cyan-"],
+button[class*="bg-blue-"] {
+    background-color: var(--eh-crimson) !important;
+    border-color: #0b0507 !important;
+    color: #fff8f0 !important;
+}
+button[class*="bg-primary-500"]:hover,
+button[class*="bg-cyan-"]:hover,
+button[class*="bg-blue-"]:hover {
+    filter: brightness(1.1);
+}
+
+/* Inputs & Textareas */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    background-color: var(--eh-slot) !important;
+    border: 2px solid var(--eh-border) !important;
+    border-radius: 0 !important;
+    color: var(--eh-text) !important;
+}
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--eh-gold) !important;
+    box-shadow: none !important;
+    outline: 2px dashed var(--eh-gold) !important;
+    outline-offset: 2px !important;
+}
+
+/* Custom EterHost Floating Quick-Return Pill to Billing */
+.eh-panel-billing-link {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--eh-panel);
+    color: var(--eh-gold) !important;
+    border: 2px solid var(--eh-gold);
+    box-shadow: 4px 4px 0 0 #070406;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: transform 80ms steps(2);
+}
+.eh-panel-billing-link:hover {
+    transform: translateY(-2px);
+    background: var(--eh-panel-2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--eh-slot); }
+::-webkit-scrollbar-thumb { background: var(--eh-border); border: 2px solid var(--eh-slot); }
+::-webkit-scrollbar-thumb:hover { background: var(--eh-gold); }
