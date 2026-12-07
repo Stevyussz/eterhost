@@ -6,7 +6,7 @@
 @php
     $enabled = filter_var(theme('promo_banner_enabled', true), FILTER_VALIDATE_BOOLEAN);
     $badge = trim((string) theme('promo_badge_label', 'GRAND OPENING PROMO'));
-    $title = trim((string) theme('promo_banner_title', 'Hemat 25% Semua Paket + Gratis Migrasi Aternos & Bonus Voucher EterShop!'));
+    $title = trim((string) theme('promo_banner_title', 'Hemat 25% Semua Paket + Gratis Setup Plugin & Bonus Voucher EterShop!'));
     $subtitle = trim((string) theme('promo_banner_subtitle', 'Ajak 1 teman sewa = sama-sama dapat diskon perpanjangan Rp 5.000. Dilengkapi Auto-Backup & Garansi 24 Jam.'));
     $strikePct = max(0, min(60, (int) theme('strike_price_percent', 25)));
 @endphp
@@ -50,7 +50,7 @@
                     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-[#F7EDE2]">
                         <span class="inline-flex items-center gap-1.5">
                             <x-pixel-icon name="check" size="12" class="text-[#2EB8B0]" />
-                            <span>Gratis Migrasi Aternos</span>
+                            <span>Gratis Setup Plugin &amp; World</span>
                         </span>
                         <span class="inline-flex items-center gap-1.5">
                             <x-pixel-icon name="check" size="12" class="text-[#F5BA26]" />
@@ -80,7 +80,7 @@
                 <div class="shrink-0 grid grid-cols-2 gap-2 text-xs font-semibold text-[#F7EDE2]">
                     <span class="px-flat px-3 py-2 inline-flex items-center gap-1.5">
                         <x-pixel-icon name="check" size="12" class="text-[#2EB8B0] shrink-0" />
-                        <span>Gratis Migrasi</span>
+                        <span>Gratis Setup Plugin</span>
                     </span>
                     <span class="px-flat px-3 py-2 inline-flex items-center gap-1.5">
                         <x-pixel-icon name="check" size="12" class="text-[#F5BA26] shrink-0" />

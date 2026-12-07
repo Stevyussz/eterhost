@@ -2,12 +2,12 @@
     $appName = config('app.name', 'EterHost');
     $defaultSeoDesc = theme(
         'seo_description',
-        'EterHost oleh EterShop: hosting server Minecraft Indonesia & Singapore anti-lag NVMe Gen4. Support PaperMC, Purpur, Forge, Fabric & Bedrock. Bayar QRIS langsung aktif!'
+        'EterHost oleh EterShop: hosting server Minecraft 24 jam yang cepat, stabil, dan gampang dipakai. Mendukung Java, Bedrock, plugin, dan modpack. Bayar QRIS langsung aktif!'
     );
 
     $pageTitle = isset($title) && trim((string) $title) !== ''
         ? trim((string) $title) . ' | ' . $appName
-        : $appName . ' | Hosting Server Minecraft Indonesia & Singapore Anti-Lag';
+        : $appName . ' | Hosting Server Minecraft Terbaik & Termudah Se-Isekai';
 
     $metaDescription = isset($description) && trim(strip_tags((string) $description)) !== ''
         ? \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) $description))), 160, '...')

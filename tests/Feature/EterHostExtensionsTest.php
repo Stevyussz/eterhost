@@ -225,7 +225,7 @@ class EterHostExtensionsTest extends TestCase
 
         $homeResponse = $this->get(route('home'));
         $homeResponse->assertStatus(200);
-        $homeResponse->assertSee('Server Minecraft anti-lag', false);
+        $homeResponse->assertSee('Bikin Server Minecraft Tanpa Ribet', false);
         $homeResponse->assertSee('kalkulator-ram', false);
         $homeResponse->assertSee('rel="canonical"', false);
         $homeResponse->assertSee('name="description"', false);
@@ -239,7 +239,10 @@ class EterHostExtensionsTest extends TestCase
         $homeResponse->assertSee('instagram.com/eterpedia.mc', false);
         $homeResponse->assertSee('threads.net/@eterpedia.mc', false);
         $homeResponse->assertSee('GRAND OPENING PROMO', false);
-        $homeResponse->assertSee('Gratis Migrasi Aternos', false);
+        $homeResponse->assertSee('Gratis Setup Plugin', false);
+        $homeResponse->assertDontSee('Aternos', false);
+        $homeResponse->assertDontSee('Powered by Paymenter', false);
+        $homeResponse->assertDontSee('Didukung oleh Paymenter', false);
 
         $loginResponse = $this->get(route('login'));
         $loginResponse->assertStatus(200);

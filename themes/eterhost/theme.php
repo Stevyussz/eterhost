@@ -86,13 +86,13 @@ return [
             'name' => 'home_page_text',
             'label' => 'Hero Subheadline',
             'type' => 'markdown',
-            'default' => 'Server Minecraft NVMe Gen4 berkecepatan tinggi dengan node Singapore & Indonesia, aktivasi otomatis di bawah 30 detik, dan pembayaran QRIS instan.',
+            'default' => 'Hosting server Minecraft terbaik dan termudah se-isekai. Pilih paket, scan QRIS, server langsung nyala 24 jam buat survival santai, SMP bareng circle, sampai modpack berat.',
         ],
         [
             'name' => 'seo_description',
             'label' => 'Default SEO Meta Description',
             'type' => 'text',
-            'default' => 'EterHost oleh EterShop: hosting server Minecraft Indonesia & Singapore anti-lag NVMe Gen4. Support PaperMC, Purpur, Forge, Fabric & Bedrock. Bayar QRIS langsung aktif!',
+            'default' => 'EterHost oleh EterShop: hosting server Minecraft 24 jam yang cepat, stabil, dan gampang dipakai. Mendukung Java, Bedrock, plugin, dan modpack. Bayar QRIS langsung aktif!',
             'description' => 'Deskripsi meta default untuk Google Search, WhatsApp, dan Discord.',
         ],
         [
@@ -114,7 +114,7 @@ return [
             'name' => 'promo_banner_title',
             'label' => 'Judul Banner Promo',
             'type' => 'text',
-            'default' => 'Hemat 25% Semua Paket + Gratis Migrasi Aternos & Bonus Voucher EterShop!',
+            'default' => 'Hemat 25% Semua Paket + Gratis Setup Plugin & Bonus Voucher EterShop!',
             'description' => 'Judul utama banner promo di beranda dan katalog paket.',
         ],
         [

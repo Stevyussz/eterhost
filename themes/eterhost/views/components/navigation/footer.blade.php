@@ -36,7 +36,7 @@
                     </div>
                 </div>
                 <p class="text-sm text-[#D6C3B8] max-w-sm leading-relaxed">
-                    Hosting server Minecraft NVMe Gen4 dengan node Singapore &amp; Indonesia, Panel Kontrol Server otomatis, dan pembayaran QRIS 24/7.
+                    Hosting server Minecraft 24 jam yang cepat, stabil, dan gampang dipakai. Aktivasi otomatis via QRIS, siap menemani mabar santai hingga komunitas besar.
                 </p>
             </div>
 
@@ -129,10 +129,6 @@
                 <p class="text-xs text-[#C7B3A8] leading-relaxed">
                     &copy; {{ date('Y') }} {{ $appName }}.<br class="hidden lg:inline"> Bagian dari EterShop.
                 </p>
-                <a href="https://paymenter.org" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-xs text-[#C7B3A8] hover:text-[#FFF7EE] underline underline-offset-4">
-                    <span>Didukung oleh Paymenter</span>
-                </a>
             </div>
         </div>
     </div>

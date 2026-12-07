@@ -305,7 +305,7 @@
         {{-- Beginner Guarantee Footer Strip --}}
         <div class="px-flat p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#DECFC6]">
             <span>
-                <strong class="text-base">Semua paket sudah termasuk:</strong> Auto-Backup world, 1-Klik Panel Kontrol, Gratis Migrasi dari Aternos, Garansi 24 Jam, dan bonus Voucher EterShop.
+                <strong class="text-base">Semua paket sudah termasuk:</strong> Auto-Backup world, 1-Klik Panel Kontrol, Gratis Bantuan Setup Plugin &amp; Pindah World, Garansi 24 Jam, dan bonus Voucher EterShop.
             </span>
             <span class="px-chip px-chip-warped shrink-0 w-fit">World Aman 7 Hari</span>
         </div>

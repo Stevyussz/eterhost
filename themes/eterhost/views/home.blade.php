@@ -99,8 +99,8 @@
                 : 'Ya. Website ini dipakai untuk pilih paket, bayar QRIS, dan perpanjang server. Setelah lunas, akun Panel Kontrol Server otomatis dibuatkan dengan email yang sama. Kamu cukup cek email untuk atur password panel sekali saja, lalu bisa nyalakan server dan salin IP langsung dari panel.',
         ],
         [
-            'q' => 'Bisa bantu pindahin world dari Aternos atau pasang plugin/mod?',
-            'a' => 'Bisa banget! Kami bantu migrasi gratis dari Aternos atau world lokal kamu. Tim bantuan di Discord ramah buat pemula, siap bantu setting plugin dasar, dan di dasbor juga tersedia Asisten AI Diagnosa Crash.',
+            'q' => 'Bisa bantu pindahin world lama atau pasang plugin/mod?',
+            'a' => 'Bisa banget! Kami bantu pindahin world lama kamu (dari host lain maupun singleplayer) secara gratis. Tim bantuan di Discord ramah buat pemula, siap bantu setting plugin dasar, dan di dasbor juga tersedia Asisten AI Diagnosa Crash.',
         ],
         [
             'q' => 'Apakah bisa ganti versi Java atau mabar bareng Bedrock (HP/Console)?',
@@ -140,12 +140,12 @@
                 {{-- Hero Left --}}
                 <div class="lg:col-span-7 space-y-5 sm:space-y-6">
                     <h1 id="hero-heading" class="px-title px-title-shadow text-[34px] sm:text-5xl lg:text-[54px] text-base">
-                        Server Minecraft anti-lag, <span class="text-[#F5BA26]">siap mabar</span> dalam hitungan detik.
+                        Bikin Server Minecraft Tanpa Ribet, <span class="text-[#F5BA26]">Langsung Mabar!</span>
                     </h1>
 
                     <div class="text-[15px] sm:text-[17px] text-[#DECFC6] max-w-xl leading-relaxed prose dark:prose-invert prose-p:my-0">
                         {!! Str::markdown(
-                            theme('home_page_text', 'Server Minecraft NVMe Gen4 berkecepatan tinggi dengan node Singapore & Indonesia, aktivasi otomatis di bawah 30 detik, dan pembayaran QRIS instan.'),
+                            theme('home_page_text', 'Hosting server Minecraft terbaik dan termudah se-isekai. Pilih paket, scan QRIS, server langsung nyala 24 jam buat survival santai, SMP bareng circle, sampai modpack berat.'),
                             ['html_input' => 'strip', 'allow_unsafe_links' => false]
                         ) !!}
                     </div>
@@ -341,7 +341,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-base">Pilih Paket atau Hitung RAM</h3>
                     <p class="text-sm text-[#D8C7BD] leading-relaxed">
-                        Bingung pilih RAM? Geser kalkulator di bawah sesuai jumlah teman mabar kamu. Punya world Aternos? Kami bantu pindah gratis!
+                        Bingung pilih RAM? Geser kalkulator di bawah sesuai jumlah teman mabar kamu. Sudah punya world lama? Kami bantu pindah gratis!
                     </p>
                 </li>
                 <li class="px-flat p-5 sm:p-6 space-y-2.5">
@@ -596,7 +596,7 @@
                     <div class="space-y-1.5">
                         <x-pixel-icon name="panel" size="18" class="text-[#2EB8B0]" />
                         <h3 class="text-sm font-bold text-base">Bantuan Ramah + Asisten AI</h3>
-                        <p class="text-xs text-muted leading-relaxed">Gratis bantu migrasi Aternos, pasang plugin dasar di Discord, dan cek crash log otomatis.</p>
+                        <p class="text-xs text-muted leading-relaxed">Gratis bantu pindah world lama, pasang plugin dasar di Discord, dan cek crash log otomatis.</p>
                     </div>
                     <div class="space-y-1.5">
                         <x-pixel-icon name="chest" size="18" class="text-[#EA5945]" />
@@ -620,7 +620,7 @@
                     FAQ Seputar Hosting Minecraft
                 </h2>
                 <p class="text-sm text-muted leading-relaxed">
-                    Masih ragu soal beda Server Mabar vs Private, cara pindah world Aternos, atau bayar QRIS? Cek jawaban cepat di samping.
+                    Masih ragu soal beda Server Mabar vs Private, cara pindah world lama, atau bayar QRIS? Cek jawaban cepat di samping.
                 </p>
                 @if(!empty($etershopUrl))
                     <div class="pt-2">
