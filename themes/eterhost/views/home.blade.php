@@ -67,7 +67,8 @@
             ]);
         }
 
-        $isPrivate = str_contains(strtolower($cat->name . ' ' . $cat->slug), 'private')
+        $isPrivate = str_contains(strtolower($cat->name . ' ' . $cat->slug), 'pro')
+            || str_contains(strtolower($cat->name . ' ' . $cat->slug), 'private')
             || str_contains(strtolower($cat->name . ' ' . $cat->slug), 'dedicated');
 
         $ramRange = ($minGb !== null && $maxGb !== null)
@@ -78,7 +79,7 @@
             'category' => $cat,
             'is_private' => $isPrivate,
             'ram_range' => $ramRange,
-            'badge' => $isPrivate ? '1 VPS Khusus Tanpa Tetangga' : 'Berbagi Mesin Anti-Lag',
+            'badge' => $isPrivate ? 'Performa Maksimal' : 'Favorit Circle & SMP',
             'count' => $catProducts->count(),
             'names' => $catProducts->pluck('name')->take(5)->all(),
             'starting_price' => $lowestPrice !== null ? $formatRupiahAmount($lowestPrice) : null,
@@ -89,8 +90,8 @@
 
     $faqItems = [
         [
-            'q' => 'Apa bedanya Server Mabar (Hemat) dan Server Private (1 Mesin Khusus)?',
-            'a' => 'Server Mabar (1-16 GB) cocok untuk mabar santai, SMP survival, atau circle pelajar karena harganya hemat dan tetap dibatasi jumlah server per mesin agar tidak lag. Sedangkan Server Private (6-16 GB) memberi kamu 1 mesin VPS utuh khusus milik server kamu sendiri tanpa tetangga, pas untuk modpack berat atau komunitas besar.',
+            'q' => 'Apa bedanya Realm Mabar dan Realm Pro?',
+            'a' => 'Realm Mabar (1-16 GB) pas buat mabar santai bareng teman, bikin SMP survival, sampai pasang plugin & modpack ringan dengan harga bersahabat. Kalau kamu butuh tenaga penuh untuk modpack berat (100+ mod), world super luas, atau komunitas ramai puluhan pemain, Realm Pro (6-16 GB) adalah pilihan paling mantap.',
         ],
         [
             'q' => 'Apakah halaman beli paket dan panel kontrol server itu berbeda?',
@@ -246,7 +247,7 @@
                             Pilih Paket yang Paling Pas Buat Circle Kamu
                         </h2>
                         <p class="text-sm text-muted mt-1.5 max-w-2xl">
-                            Mau hemat buat mabar bareng teman, atau punya 1 mesin khusus tanpa tetangga buat modpack berat? Semua tersedia.
+                            Dari mabar santai bareng sahabat sampai dunia modpack raksasa berpuluh-puluh pemain, pilih arena yang paling cocok buat petualanganmu.
                         </p>
                     </div>
                     <a href="{{ $packagesUrl }}" wire:navigate class="text-sm font-bold text-[#F5BA26] hover:underline inline-flex items-center gap-1.5 shrink-0">
@@ -406,9 +407,9 @@
                     if (r <= 1) return 'Copper 1 GB (Mabar Hemat)';
                     if (r <= 2) return 'Iron 2 GB (Starter SMP)';
                     if (r <= 4) return 'Gold 4 GB (Populer SMP)';
-                    if (r <= 6) return 'Private 6 GB (Tanpa Tetangga)';
-                    if (r <= 8) return 'Diamond / Private 8 GB';
-                    return 'Netherite 12-16 GB';
+                    if (r <= 6) return 'Pro 6 GB (Modpack & SMP)';
+                    if (r <= 8) return 'Diamond / Pro 8 GB';
+                    return 'Netherite / Pro 12-16 GB';
                 },
                 get typeLabel() {
                     if (this.type === 'paper') return 'Survival / PaperMC (Plugin)';
@@ -418,7 +419,7 @@
                 get tipText() {
                     if (this.type === 'paper') return 'Paling pas buat mabar survival & pasang plugin populer. Ringan dan TPS tetap mulus 20.';
                     if (this.type === 'mod_light') return 'Cocok untuk Fabric/Forge seperti Create, Cobblemon, atau BetterMC Lite bersama teman.';
-                    return 'Untuk modpack berat seperti RLCraft atau All The Mods, sangat disarankan Server Private (1 mesin khusus) agar CPU lega.';
+                    return 'Untuk modpack berat seperti RLCraft atau All The Mods, sangat disarankan Realm Pro biar tenaga ekstra lega dan bebas lag.';
                 },
                 get matchedProduct() {
                     if (!this.catalog || !this.catalog.length) return null;
@@ -620,7 +621,7 @@
                     FAQ Seputar Hosting Minecraft
                 </h2>
                 <p class="text-sm text-muted leading-relaxed">
-                    Masih ragu soal beda Server Mabar vs Private, cara pindah world lama, atau bayar QRIS? Cek jawaban cepat di samping.
+                    Masih ragu soal beda Realm Mabar vs Realm Pro, cara pindah world lama, atau bayar QRIS? Cek jawaban cepat di samping.
                 </p>
                 @if(!empty($etershopUrl))
                     <div class="pt-2">

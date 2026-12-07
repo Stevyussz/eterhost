@@ -201,7 +201,7 @@ Reload Caddy: `sudo systemctl reload caddy`.
      ```
 5. **Hubungkan Server Pterodactyl & Produk**:
    - **Admin -> Servers**: aktifkan extension **`Pterodactyl`**, isi URL `https://panel.eterverse.my.id` dan Application API Key (izin Read+Write untuk Users, Servers, Nodes, Locations, Nests, Eggs).
-   - Buat 2 kategori ramah pemula: **`Server Mabar (Hemat)`** (`Copper 1 GB`, `Iron 2 GB`, `Gold 4 GB`, `Diamond 8 GB`, `Netherite 16 GB`) dan **`Server Private (1 Mesin Khusus)`** (`Private 6 GB`, `Private 8 GB`, `Private 12 GB`, `Private 16 GB`) + Configurable Options (Node SG/ID & Software/Egg).
+   - Buat 2 kategori utama: **`Realm Mabar`** (slug `realm-mabar`, paket `Copper 1 GB`, `Iron 2 GB`, `Gold 4 GB`, `Diamond 8 GB`, `Netherite 16 GB`) dan **`Realm Pro`** (slug `realm-pro`, paket `Pro 6 GB`, `Pro 8 GB`, `Pro 12 GB`, `Pro 16 GB`) + Configurable Options (Lokasi & Software/Egg).
    - Atur **Banner Promo** (`promo_banner_enabled`, `promo_badge_label`, `promo_banner_title`, `promo_banner_subtitle`) dan **Harga Coret Perbandingan** (`strike_price_percent`, default `25`, isi `0` untuk menyembunyikan) langsung dari **Admin -> Settings -> Theme -> `eterhost`**.
 6. **Aktifkan Extension 1-Click SSO**:
    - **Admin -> Extensions**: aktifkan **`EterHost Pterodactyl 1-Click SSO`**.

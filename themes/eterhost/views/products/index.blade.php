@@ -1,7 +1,8 @@
 @php
     $appName = config('app.name', 'EterHost');
     $strikePct = max(0, min(60, (int) theme('strike_price_percent', 25)));
-    $isPrivateCategory = str_contains(strtolower($category->name . ' ' . $category->slug), 'private')
+    $isPrivateCategory = str_contains(strtolower($category->name . ' ' . $category->slug), 'pro')
+        || str_contains(strtolower($category->name . ' ' . $category->slug), 'private')
         || str_contains(strtolower($category->name . ' ' . $category->slug), 'dedicated');
 
     $formatIdr = function ($priceObj) {
@@ -44,13 +45,13 @@
 
     $detectAudienceTag = function ($name) use ($isPrivateCategory) {
         $lower = strtolower((string) $name);
-        if (str_contains($lower, 'netherite') || preg_match('/\b16\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Performa penuh komunitas' : 'Modpack berat & komunitas besar';
-        if (preg_match('/\b12\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Komunitas 50+ pemain' : 'Komunitas besar & heavy modpack';
-        if (str_contains($lower, 'diamond') || preg_match('/\b8\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Modpack berat 30+' : 'Cocok buat Modpack & 30+ pemain';
-        if (preg_match('/\b6\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Modpack & 20+ orang' : 'Nyaman buat SMP + Modpack ringan';
+        if (str_contains($lower, 'netherite') || preg_match('/\b16\s*gb\b/', $lower)) return $isPrivateCategory ? 'Performa penuh untuk komunitas besar' : 'Modpack berat & komunitas besar';
+        if (preg_match('/\b12\s*gb\b/', $lower)) return $isPrivateCategory ? 'Tenaga ekstra untuk 50+ pemain' : 'Komunitas besar & modpack berat';
+        if (str_contains($lower, 'diamond') || preg_match('/\b8\s*gb\b/', $lower)) return $isPrivateCategory ? 'Lancar jaya buat modpack berat 30+' : 'Cocok buat Modpack & 30+ pemain';
+        if (preg_match('/\b6\s*gb\b/', $lower)) return $isPrivateCategory ? 'Ngebut buat modpack & 20+ pemain' : 'Nyaman buat SMP + Modpack ringan';
         if (str_contains($lower, 'gold') || preg_match('/\b4\s*gb\b/', $lower)) return 'Paling aman buat SMP 10-20 orang';
-        if (str_contains($lower, 'iron') || preg_match('/\b2\s*gb\b/', $lower)) return 'Pas buat mabar 4-8 temen';
-        if (str_contains($lower, 'copper') || preg_match('/\b1\s*gb\b/', $lower)) return 'Hemat buat mabar 2-4 temen';
+        if (str_contains($lower, 'iron') || preg_match('/\b2\s*gb\b/', $lower)) return 'Pas buat mabar 4-8 teman';
+        if (str_contains($lower, 'copper') || preg_match('/\b1\s*gb\b/', $lower)) return 'Seru buat mabar 2-4 teman';
         return 'Aktivasi otomatis via QRIS';
     };
 
@@ -148,13 +149,15 @@
                 </div>
             </div>
 
-            {{-- 1-Tap Category Switcher (Shared Mabar <-> Private Node) --}}
+            {{-- 1-Tap Category Switcher (Realm Mabar <-> Realm Pro) --}}
             @if ($categories->count() > 1)
                 <div class="flex flex-wrap items-center gap-3 pt-2" role="tablist" aria-label="Pilih kategori hosting">
                     @foreach ($categories as $ccategory)
                         @php
                             $isActiveCat = $category->id == $ccategory->id;
-                            $catIsPrivate = str_contains(strtolower($ccategory->name . ' ' . $ccategory->slug), 'private');
+                            $catIsPrivate = str_contains(strtolower($ccategory->name . ' ' . $ccategory->slug), 'pro')
+                                || str_contains(strtolower($ccategory->name . ' ' . $ccategory->slug), 'private')
+                                || str_contains(strtolower($ccategory->name . ' ' . $ccategory->slug), 'dedicated');
                         @endphp
                         <a href="{{ route('category.show', ['category' => $ccategory->slug]) }}" wire:navigate
                             aria-current="{{ $isActiveCat ? 'page' : 'false' }}"

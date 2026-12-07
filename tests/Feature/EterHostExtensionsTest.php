@@ -241,6 +241,9 @@ class EterHostExtensionsTest extends TestCase
         $homeResponse->assertSee('GRAND OPENING PROMO', false);
         $homeResponse->assertSee('Gratis Setup Plugin', false);
         $homeResponse->assertDontSee('Aternos', false);
+        $homeResponse->assertDontSee('VPS', false);
+        $homeResponse->assertDontSee('tanpa tetangga', false);
+        $homeResponse->assertDontSee('Berbagi mesin', false);
         $homeResponse->assertDontSee('Powered by Paymenter', false);
         $homeResponse->assertDontSee('Didukung oleh Paymenter', false);
 
