@@ -100,7 +100,7 @@
         ],
         [
             'q' => 'Bisa bantu pindahin world dari Aternos atau pasang plugin/mod?',
-            'a' => 'Bisa banget! Kami bantu migrasi gratis dari Aternos atau world lokal kamu. Tim support di Discord ramah buat pemula, siap bantu setting plugin dasar, dan di dashboard juga tersedia AI Crash Log Helper.',
+            'a' => 'Bisa banget! Kami bantu migrasi gratis dari Aternos atau world lokal kamu. Tim bantuan di Discord ramah buat pemula, siap bantu setting plugin dasar, dan di dasbor juga tersedia Asisten AI Diagnosa Crash.',
         ],
         [
             'q' => 'Apakah bisa ganti versi Java atau mabar bareng Bedrock (HP/Console)?',
@@ -532,7 +532,7 @@
                         <div class="space-y-2 border-y border-neutral py-3 text-xs">
                             <div class="flex justify-between gap-2">
                                 <span class="text-muted">Kapasitas Pemain</span>
-                                <span class="font-mono font-bold text-base" x-text="players + ' Player'"></span>
+                                <span class="font-mono font-bold text-base" x-text="players + ' Pemain'"></span>
                             </div>
                             <div class="flex justify-between gap-2">
                                 <span class="text-muted">Tipe Software</span>
@@ -595,7 +595,7 @@
                     </div>
                     <div class="space-y-1.5">
                         <x-pixel-icon name="panel" size="18" class="text-[#2EB8B0]" />
-                        <h3 class="text-sm font-bold text-base">Support Ramah + AI Helper</h3>
+                        <h3 class="text-sm font-bold text-base">Bantuan Ramah + Asisten AI</h3>
                         <p class="text-xs text-muted leading-relaxed">Gratis bantu migrasi Aternos, pasang plugin dasar di Discord, dan cek crash log otomatis.</p>
                     </div>
                     <div class="space-y-1.5">

@@ -6,7 +6,7 @@
             <div>
                 <h1 class="px-title text-2xl sm:text-3xl text-base">{{ __('auth.reset_password') }}</h1>
                 <p class="text-xs sm:text-sm text-muted mt-1.5">
-                    Masukkan email akun {{ config('app.name', 'EterHost') }} kamu untuk menerima tautan reset password.
+                    Masukkan alamat email terdaftar untuk menerima tautan pengaturan ulang kata sandi.
                 </p>
             </div>
         </div>

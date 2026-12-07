@@ -52,7 +52,7 @@
             </x-button.primary>
             @if ($answer || $input)
                 <button type="button" wire:click="clearResult" class="px-btn px-btn-obsidian px-btn-sm">
-                    Reset
+                    Bersihkan
                 </button>
             @endif
         </div>

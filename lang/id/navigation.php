@@ -2,12 +2,12 @@
 
 return [
     'home' => 'Beranda',
-    'shop' => 'Belanja',
+    'shop' => 'Paket',
     'cart' => 'Keranjang',
     'login' => 'Masuk',
     'register' => 'Daftar',
     'services' => 'Layanan',
-    'invoices' => 'Faktur',
+    'invoices' => 'Tagihan',
     'account' => 'Akun',
     'personal_details' => 'Data Pribadi',
     'security' => 'Keamanan',

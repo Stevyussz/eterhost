@@ -75,6 +75,8 @@ APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://billing.eterverse.my.id
 APP_TIMEZONE=Asia/Jakarta
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=id
 
 DB_CONNECTION=mariadb
 DB_HOST=127.0.0.1

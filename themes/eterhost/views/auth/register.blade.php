@@ -3,12 +3,7 @@
         class="mx-auto w-full max-w-[640px] px-panel-gold p-6 sm:p-8 flex flex-col gap-5">
         <div class="flex flex-col items-center text-center gap-3 pb-3 border-b border-neutral">
             <x-logo class="w-14 h-14 drop-shadow-[0_4px_8px_rgba(0,0,0,0.55)]" />
-            <div>
-                <h1 class="px-title text-2xl sm:text-3xl text-base">{{ __('auth.sign_up_title') }}</h1>
-                <p class="text-xs sm:text-sm text-[#DECFC6] mt-1.5 max-w-md leading-relaxed">
-                    Cukup 1 akun {{ config('app.name', 'EterHost') }} untuk pesan server Minecraft, bayar QRIS otomatis, sekaligus akses Panel Kontrol Server.
-                </p>
-            </div>
+            <h1 class="px-title text-2xl sm:text-3xl text-base">{{ __('auth.sign_up_title') }}</h1>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

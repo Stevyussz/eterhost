@@ -25,7 +25,7 @@
                             <a href="{{ $etershopUrl }}" target="_blank" rel="noopener noreferrer"
                                 class="inline-flex items-center gap-1.5 mt-1.5 text-[11px] font-bold uppercase tracking-[0.11em] text-[#DECFC6] hover:text-[#FFD97D] transition-colors">
                                 <span class="w-1.5 h-1.5 bg-[#2EE6B8] inline-block shrink-0" aria-hidden="true"></span>
-                                <span>by <span class="text-[#F5BA26]">EterShop</span> Ecosystem</span>
+                                <span>by <span class="text-[#F5BA26]">EterShop</span></span>
                             </a>
                         @else
                             <p class="inline-flex items-center gap-1.5 mt-1.5 text-[11px] font-bold uppercase tracking-[0.11em] text-[#DECFC6]">
@@ -131,7 +131,7 @@
                 </p>
                 <a href="https://paymenter.org" target="_blank" rel="noopener noreferrer"
                     class="inline-flex items-center gap-1.5 text-xs text-[#C7B3A8] hover:text-[#FFF7EE] underline underline-offset-4">
-                    <span>Powered by Paymenter</span>
+                    <span>Didukung oleh Paymenter</span>
                 </a>
             </div>
         </div>

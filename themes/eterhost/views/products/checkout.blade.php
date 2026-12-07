@@ -7,10 +7,11 @@
     };
 
     $lower = strtolower((string) $product->name);
-    $spriteName = str_contains($lower, 'netherite') ? 'netherite'
-        : (str_contains($lower, 'diamond') ? 'diamond'
-        : (str_contains($lower, 'gold') ? 'gold'
-        : (str_contains($lower, 'iron') ? 'iron' : 'crimsonBlock')));
+    $spriteName = (str_contains($lower, 'netherite') || preg_match('/\b16\s*gb\b/', $lower)) ? 'netherite'
+        : ((str_contains($lower, 'diamond') || preg_match('/\b(8|12)\s*gb\b/', $lower)) ? 'diamond'
+        : ((str_contains($lower, 'gold') || preg_match('/\b(4|6)\s*gb\b/', $lower)) ? 'gold'
+        : ((str_contains($lower, 'iron') || preg_match('/\b2\s*gb\b/', $lower)) ? 'iron'
+        : ((str_contains($lower, 'copper') || preg_match('/\b1\s*gb\b/', $lower)) ? 'copper' : 'crimsonBlock'))));
 @endphp
 
 <div class="container mt-10">
@@ -29,7 +30,7 @@
         </div>
         <div class="w-full sm:w-56 space-y-1">
             <div class="flex justify-between text-xs font-semibold text-muted">
-                <span>Progress Pesanan</span>
+                <span>Progres Pesanan</span>
                 <span class="font-mono text-[#F5BA26]">50%</span>
             </div>
             <div class="px-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
@@ -174,7 +175,7 @@
                 <div class="px-panel p-5 sm:p-6 flex flex-col gap-5">
                     <div>
                         <h2 class="font-pixel text-xl font-bold text-base">Detail Instalasi Panel</h2>
-                        <p class="text-xs text-muted mt-0.5">Isi nama server atau parameter awal untuk provisioning otomatis di Pterodactyl.</p>
+                        <p class="text-xs text-muted mt-0.5">Isi nama server atau pengaturan awal untuk pembuatan server otomatis di panel.</p>
                     </div>
                     @foreach ($extCheckoutConfigs as $rawConfig)
                         @php

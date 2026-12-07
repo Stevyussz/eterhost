@@ -22,25 +22,25 @@
                 </a>
 
                 @if ($service->status === 'active')
-                    <span class="px-chip px-chip-warped shrink-0">Active</span>
-                @elseif ($service->status === 'suspended')
-                    <span class="px-chip px-chip-crimson shrink-0">Suspended</span>
+                    <span class="px-chip px-chip-warped shrink-0">{{ __('services.statuses.active') }}</span>
+                @elseif ($service->status === 'suspended' || $service->status === 'cancelled')
+                    <span class="px-chip px-chip-crimson shrink-0">{{ __('services.statuses.' . $service->status) }}</span>
                 @else
-                    <span class="px-chip px-chip-gold shrink-0">{{ ucfirst($service->status) }}</span>
+                    <span class="px-chip px-chip-gold shrink-0">{{ __('services.statuses.' . $service->status) }}</span>
                 @endif
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-neutral">
                 <a href="{{ $panelUrl }}" target="_blank" rel="noopener noreferrer" class="px-btn px-btn-gold px-btn-sm">
                     <x-pixel-icon name="panel" size="13" />
-                    <span>Buka Game Panel</span>
+                    <span>Buka Panel Server</span>
                 </a>
                 <a href="{{ route('services.show', $service) }}" wire:navigate class="px-btn px-btn-obsidian px-btn-sm">
                     <span>Kelola / Perpanjang</span>
                 </a>
                 @if ($service->upgradable)
                     <a href="{{ route('services.upgrade', $service->id) }}" wire:navigate class="px-btn px-btn-warped px-btn-sm">
-                        <span>Upgrade</span>
+                        <span>{{ __('services.upgrade') }}</span>
                     </a>
                 @endif
             </div>

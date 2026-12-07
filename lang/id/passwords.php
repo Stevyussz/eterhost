@@ -2,11 +2,11 @@
 
 return [
 
-    'reset' => 'Kata sandi Anda telah di reset.',
-    'sent' => 'Kami telah mengirimkan email tautan pengaturan ulang kata sandi kamu.',
-    'throttled' => 'Harap tunggu sebelum mencoba kembali.',
-    'token' => 'Token reset kata sandi ini tidak valid.',
-    'user' => 'Kami tidak dapat menemukan pengguna dengan alamat email tersebut.',
-    'sent_if_exists' => 'If the email address is associated with an account, you will receive an email with instructions on how to reset your password.',
+    'reset' => 'Kata sandi kamu berhasil diatur ulang.',
+    'sent' => 'Kami telah mengirimkan tautan pengaturan ulang kata sandi ke email kamu.',
+    'throttled' => 'Harap tunggu sebentar sebelum mencoba kembali.',
+    'token' => 'Token pengaturan ulang kata sandi ini tidak valid atau sudah kedaluwarsa.',
+    'user' => 'Kami tidak menemukan akun dengan alamat email tersebut.',
+    'sent_if_exists' => 'Jika alamat email tersebut terdaftar, kami akan mengirimkan instruksi pengaturan ulang kata sandi.',
 
 ];

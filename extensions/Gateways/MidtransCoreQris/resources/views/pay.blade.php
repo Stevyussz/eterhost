@@ -65,7 +65,7 @@
             </div>
             <h3 class="font-pixel text-2xl font-bold text-base">Pembayaran Berhasil!</h3>
             <p class="text-sm text-muted">
-                Server Anda sedang disiapkan otomatis. Mengalihkan kembali ke halaman invoice...
+                Server kamu sedang disiapkan otomatis. Mengalihkan kembali ke halaman tagihan...
             </p>
         </div>
     </template>
@@ -85,7 +85,7 @@
 
         @if ($environment === 'sandbox')
             <div class="px-chip px-chip-gold w-full justify-center py-1.5">
-                MODE SANDBOX MIDTRANS (Simulasi Testing)
+                MODE SANDBOX MIDTRANS (Mode Uji Coba)
             </div>
         @endif
 
@@ -130,7 +130,7 @@
             @if ($qrString)
                 <button type="button" @click="copyQrString()" class="px-btn px-btn-obsidian flex-1">
                     <x-pixel-icon name="book" size="14" />
-                    <span x-text="copied ? 'QR String Disalin!' : 'Salin QR String'"></span>
+                    <span x-text="copied ? 'Kode QRIS Disalin!' : 'Salin Kode QRIS'"></span>
                 </button>
             @endif
         </div>

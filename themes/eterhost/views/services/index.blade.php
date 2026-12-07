@@ -12,7 +12,7 @@
         </div>
         <a href="{{ $panelUrl }}" target="_blank" rel="noopener noreferrer" class="px-btn px-btn-gold w-fit">
             <x-pixel-icon name="panel" size="15" />
-            <span>Buka Game Panel</span>
+            <span>Buka Panel Server</span>
             <x-pixel-icon name="external" size="12" />
         </a>
     </div>
@@ -32,11 +32,11 @@
                     </a>
 
                     @if ($service->status === 'active')
-                        <span class="px-chip px-chip-warped">Active</span>
+                        <span class="px-chip px-chip-warped">{{ __('services.statuses.active') }}</span>
                     @elseif ($service->status === 'suspended' || $service->status === 'cancelled')
-                        <span class="px-chip px-chip-crimson">{{ ucfirst($service->status) }}</span>
+                        <span class="px-chip px-chip-crimson">{{ __('services.statuses.' . $service->status) }}</span>
                     @else
-                        <span class="px-chip px-chip-gold">{{ ucfirst($service->status) }}</span>
+                        <span class="px-chip px-chip-gold">{{ __('services.statuses.' . $service->status) }}</span>
                     @endif
                 </div>
 
@@ -55,7 +55,7 @@
                 <div class="mt-auto grid grid-cols-2 gap-2.5">
                     <a href="{{ $panelUrl }}" target="_blank" rel="noopener noreferrer" class="px-btn px-btn-gold px-btn-sm">
                         <x-pixel-icon name="panel" size="13" />
-                        <span>Game Panel</span>
+                        <span>Panel Server</span>
                     </a>
                     <a href="{{ route('services.show', $service) }}" wire:navigate class="px-btn px-btn-obsidian px-btn-sm">
                         <span>Kelola Server</span>

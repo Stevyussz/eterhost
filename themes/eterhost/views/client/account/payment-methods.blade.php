@@ -33,7 +33,7 @@
                 </div>
                 <x-slot name="closeTrigger">
                     <div class="flex gap-4">
-                        <button wire:confirm="Are you sure?" wire:click="cancelSetup" wire:loading.attr="disabled"
+                        <button wire:confirm="Apakah kamu yakin ingin membatalkan?" wire:click="cancelSetup" wire:loading.attr="disabled"
                             wire:target="cancelSetup" class="text-primary-100">
                             <x-ri-close-fill class="size-6" />
                         </button>

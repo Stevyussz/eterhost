@@ -21,7 +21,7 @@
                     Halo, {{ Auth::user()->name }}
                 </h1>
                 <p class="text-sm text-muted mt-1">
-                    Kelola server Minecraft aktif, tagihan QRIS, dan tiket bantuan kamu dari satu dashboard.
+                    Kelola server Minecraft aktif, tagihan QRIS, dan tiket bantuan kamu dari satu dasbor.
                 </p>
             </div>
         </div>
@@ -29,7 +29,7 @@
         <div class="flex flex-wrap items-center gap-3">
             <a href="{{ $panelUrl }}" target="_blank" rel="noopener noreferrer" class="px-btn px-btn-gold">
                 <x-pixel-icon name="panel" size="16" />
-                <span>Buka Game Panel</span>
+                <span>Buka Panel Server</span>
                 <x-pixel-icon name="external" size="12" />
             </a>
             @php $firstCat = \App\Models\Category::whereNull('parent_id')->orderBy('sort')->first(); @endphp
@@ -51,7 +51,7 @@
         </a>
         <a href="{{ route('invoices') }}" wire:navigate class="{{ $unpaidCount > 0 ? 'px-panel-gold' : 'px-panel' }} hover-bob p-5 flex items-center justify-between gap-4">
             <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-muted">Tagihan Pending</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Tagihan Belum Dibayar</span>
                 <p class="font-mono text-3xl font-extrabold tabular {{ $unpaidCount > 0 ? 'text-[#F5BA26]' : 'text-base' }} mt-1">{{ $unpaidCount }}</p>
             </div>
             <x-pixel-sprite name="gold" size="38" class="bob-target shrink-0" />
@@ -94,21 +94,21 @@
                             <x-pixel-icon name="book" size="17" />
                         </div>
                         <div>
-                            <h3 class="font-pixel text-base font-bold text-base">Cara Login ke Game Panel Pterodactyl</h3>
-                            <p class="text-xs text-muted">Panduan cepat akses Console, File Manager, dan SFTP server kamu.</p>
+                            <h3 class="font-pixel text-base font-bold text-base">Cara Masuk ke Panel Kontrol Server</h3>
+                            <p class="text-xs text-muted">Panduan cepat akses Konsol, File Manager, dan SFTP server kamu.</p>
                         </div>
                     </div>
                     <x-pixel-icon name="chevron" size="13" class="text-[#F5BA26] transition-transform duration-150" x-bind:class="openGuide ? 'rotate-180' : ''" />
                 </button>
                 <div x-show="openGuide" x-collapse x-cloak class="mt-4 pt-4 border-t border-neutral space-y-2 text-sm text-muted">
                     @if ($ssoReady)
-                        <p>1. Klik tombol <strong class="text-[#F5BA26]">Buka Game Panel</strong> di atas untuk masuk otomatis 1-klik tanpa login ulang.</p>
+                        <p>1. Klik tombol <strong class="text-[#F5BA26]">Buka Panel Server</strong> di atas untuk masuk otomatis 1-klik tanpa login ulang.</p>
                         <p>2. Akun panel kamu (<span class="font-mono text-base">{{ Auth::user()->email }}</span>) terhubung otomatis dengan sesi EterHost.</p>
                         <p>3. Dari dalam panel, klik server kamu untuk menyalin IP, start/stop server, atau upload plugin/mod.</p>
                     @else
                         <p>1. Buka <a href="{{ $panelDisplayUrl }}" target="_blank" rel="noopener noreferrer" class="text-[#F5BA26] font-mono underline">{{ $panelDisplayUrl }}</a>.</p>
                         <p>2. Login menggunakan email akun EterHost kamu (<span class="font-mono text-base">{{ Auth::user()->email }}</span>) dan password panel yang dikirim ke email saat server pertama kali aktif.</p>
-                        <p>3. Jika lupa password panel, klik <strong>Forgot Password</strong> di halaman login Pterodactyl menggunakan email yang sama.</p>
+                        <p>3. Jika lupa kata sandi panel, klik <strong>Lupa Kata Sandi</strong> di halaman masuk panel menggunakan email yang sama.</p>
                     @endif
                 </div>
             </div>

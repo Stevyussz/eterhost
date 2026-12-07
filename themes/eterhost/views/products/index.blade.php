@@ -44,7 +44,7 @@
 
     $detectAudienceTag = function ($name) use ($isPrivateCategory) {
         $lower = strtolower((string) $name);
-        if (str_contains($lower, 'netherite') || preg_match('/\b16\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Full power komunitas' : 'Modpack berat & komunitas besar';
+        if (str_contains($lower, 'netherite') || preg_match('/\b16\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Performa penuh komunitas' : 'Modpack berat & komunitas besar';
         if (preg_match('/\b12\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Komunitas 50+ pemain' : 'Komunitas besar & heavy modpack';
         if (str_contains($lower, 'diamond') || preg_match('/\b8\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Modpack berat 30+' : 'Cocok buat Modpack & 30+ pemain';
         if (preg_match('/\b6\s*gb\b/', $lower)) return $isPrivateCategory ? '1 VPS khusus! Modpack & 20+ orang' : 'Nyaman buat SMP + Modpack ringan';

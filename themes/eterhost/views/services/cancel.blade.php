@@ -12,12 +12,12 @@
 
     <!-- Show you'll lose data warning if immediate cancellation is selected -->
     <template x-if="$wire.type === 'immediate'">
-        <div class="bg-orange-700 text-white p-4 rounded">
+        <div class="px-flat p-4 text-sm text-[#FFD97D] border-l-4 border-[#EA5945]">
             {{ __('services.cancel_immediate_warning') }}
         </div>
     </template>
 
-    <x-button.danger wire:confirm="Are you sure?" wire:click="cancelService">
+    <x-button.danger wire:confirm="Apakah kamu yakin ingin membatalkan layanan ini?" wire:click="cancelService">
         {{ __('services.cancel') }}
     </x-button.danger>
 </div>

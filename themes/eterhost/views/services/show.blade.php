@@ -35,7 +35,7 @@
             <div class="flex flex-wrap items-center gap-2.5">
                 <a href="{{ $panelUrl }}" target="_blank" rel="noopener noreferrer" class="px-btn px-btn-gold">
                     <x-pixel-icon name="panel" size="15" />
-                    <span>Buka Game Panel</span>
+                    <span>Buka Panel Server</span>
                     <x-pixel-icon name="external" size="12" />
                 </a>
                 @if($service->upgradable)
@@ -130,10 +130,10 @@
                 </div>
 
                 <div class="px-flat p-3.5 text-xs text-muted leading-relaxed">
-                    <strong class="font-pixel text-sm text-base block mb-1">Akses Cepat Pterodactyl Panel</strong>
-                    Gunakan tombol <strong>Buka Game Panel</strong> di atas atau akses
+                    <strong class="font-pixel text-sm text-base block mb-1">Akses Cepat Panel Kontrol Server</strong>
+                    Gunakan tombol <strong>Buka Panel Server</strong> di atas atau akses
                     <a href="{{ $panelDisplayUrl }}" target="_blank" rel="noopener noreferrer" class="text-[#F5BA26] font-mono underline">{{ $panelDisplayUrl }}</a>
-                    dengan akun <span class="font-mono text-base">{{ Auth::user()->email }}</span> untuk mengatur Console, Startup Java, SFTP, dan Backup.
+                    dengan akun <span class="font-mono text-base">{{ Auth::user()->email }}</span> untuk mengatur Konsol, Startup Java, SFTP, dan Backup.
                 </div>
 
                 @if($showCancel)

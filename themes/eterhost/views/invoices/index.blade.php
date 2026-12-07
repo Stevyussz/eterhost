@@ -10,7 +10,7 @@
 <div class="container mt-10 space-y-6">
     <div>
         <x-navigation.breadcrumb />
-        <h1 class="px-title text-2xl sm:text-3xl text-base mt-1">Daftar Tagihan &amp; Invoice</h1>
+        <h1 class="px-title text-2xl sm:text-3xl text-base mt-1">Daftar Tagihan</h1>
     </div>
 
     <div class="space-y-4">

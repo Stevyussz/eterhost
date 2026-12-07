@@ -12,7 +12,7 @@
     <div class="mb-6 px-panel p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <p class="text-xs font-bold uppercase tracking-wider text-[#F5BA26]">Langkah 2 dari 2</p>
-            <h1 class="px-title text-2xl sm:text-3xl text-base">Keranjang &amp; Checkout</h1>
+            <h1 class="px-title text-2xl sm:text-3xl text-base">Keranjang &amp; Pembayaran</h1>
         </div>
         <div class="flex flex-col sm:items-end gap-2 w-full sm:w-56">
             <div class="w-full space-y-1">
@@ -172,12 +172,12 @@
                         <x-loading target="checkout" />
                         <div wire:loading.remove wire:target="checkout" class="flex items-center gap-2">
                             <x-pixel-icon name="qris" size="16" />
-                            <span>Buat Invoice &amp; Bayar QRIS</span>
+                            <span>Buat Tagihan &amp; Bayar QRIS</span>
                         </div>
                     </x-button.primary>
 
                     <p class="text-xs text-muted text-center">
-                        Invoice langsung dibuat dan kamu bisa bayar otomatis pakai QRIS di halaman berikutnya.
+                        Tagihan langsung dibuat dan kamu bisa bayar otomatis pakai QRIS di halaman berikutnya.
                     </p>
                 </div>
             @endif

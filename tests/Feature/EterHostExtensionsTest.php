@@ -245,11 +245,13 @@ class EterHostExtensionsTest extends TestCase
         $loginResponse->assertStatus(200);
         $loginResponse->assertSee('noindex, follow', false);
         $loginResponse->assertSee('eterhost-logo.png', false);
+        $loginResponse->assertDontSee('Kelola server Minecraft', false);
 
         $registerResponse = $this->get(route('register'));
         $registerResponse->assertStatus(200);
         $registerResponse->assertSee('noindex, follow', false);
         $registerResponse->assertSee('eterhost-logo.png', false);
+        $registerResponse->assertDontSee('Cukup 1 akun', false);
 
         $invoiceResponse = $this->actingAs($user)
             ->withSession($this->loginUser($user))
@@ -265,7 +267,7 @@ class EterHostExtensionsTest extends TestCase
             ->get(route('dashboard'));
 
         $dashboardResponse->assertStatus(200);
-        $dashboardResponse->assertSee('Buka Game Panel', false);
+        $dashboardResponse->assertSee('Buka Panel Server', false);
         $dashboardResponse->assertSee('noindex, follow', false);
     }
 

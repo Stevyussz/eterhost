@@ -234,7 +234,7 @@
                 aria-current="{{ $isDashboard ? 'page' : 'false' }}"
                 class="px-slot py-1.5 px-1 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold {{ $isDashboard ? 'is-selected text-[#F5BA26]' : 'text-muted' }}">
                 <x-pixel-icon name="panel" size="15" />
-                <span>Client</span>
+                <span>Dasbor</span>
             </a>
         @else
             <a href="{{ route('login') }}" wire:navigate
